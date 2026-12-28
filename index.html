@@ -52,6 +52,7 @@ img{display:block;max-width:100%}
 .lang-seg button.active{background:#fff;color:var(--ink)}
 .mob-ctrls{display:none;align-items:center;gap:6px}
 .mob-ctrls button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer}
+.mob-ctrls button.active{background:#fff;color:var(--ink);border-color:#fff}
 
 /* ── HERO AUTO-ROTATING SLIDESHOW (Heritage signature 4-slide full-bleed motion!) ── */
 .hero{position:relative;height:88vh;min-height:600px;max-height:840px;overflow:hidden;background:#161A1D;color:#fff}
@@ -142,7 +143,7 @@ footer ul a:hover{color:#fff}
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(15,18,20,.72);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
 .modal.open{display:flex}
-.mbox{background:var(--white);border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mbox{background:var(--white);border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:90vh;overflow-y:auto}
 .mbox h3{font-size:20px;color:var(--ink)}
 .mbox p{font-size:14px;color:var(--ink-soft);margin-top:8px}
 .mbtns{display:grid;gap:10px;margin-top:18px}
@@ -154,6 +155,81 @@ footer ul a:hover{color:#fff}
 #totop{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:8px;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 #totop.show{opacity:1;pointer-events:auto}
 
+/* ── V2 SHARED SECTION HEADING (warm stone / white bands) ── */
+.band-head{text-align:center;max-width:780px;margin:0 auto 44px}
+.band-head h2{font-size:clamp(26px,3.3vw,40px);font-weight:800;color:var(--ink);margin-top:12px;line-height:1.22;letter-spacing:-.015em}
+.band-head p{font-size:15.5px;color:var(--ink-soft);margin-top:14px;line-height:1.7}
+
+/* ── BROCHURE GUIDE (white band · 3 school cards) ── */
+.guide{background:var(--white);padding:84px 6vw;border-top:1px solid var(--warm-line)}
+.guide-in{max-width:1280px;margin:0 auto}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.gcard{background:var(--stone);border:1px solid var(--warm-line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 36px rgba(28,28,28,.07)}
+.gcard.bethel{--gc:var(--navy)}
+.gcard.kims{--gc:var(--kims)}
+.gcard.low{--gc:var(--low)}
+.gcard-top{padding:24px 24px 20px;color:#fff}
+.gcard-top.bethel{background:var(--navy)}
+.gcard-top.kims{background:var(--kims)}
+.gcard-top.low{background:var(--low)}
+.gcard-est{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 11px;color:#fff}
+.gcard-top h3{font-size:21px;font-weight:800;line-height:1.2;margin-top:12px}
+.gcard-top p{font-size:12.5px;color:rgba(255,255,255,.88);margin-top:5px}
+.gcard-body{padding:20px 24px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.gblock h4{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gc,var(--teal));margin-bottom:5px}
+.gblock p{font-size:13px;color:var(--ink);line-height:1.6}
+.gblock p.soft{color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--white);border:1px solid var(--warm-line);color:var(--ink);line-height:1.4}
+.gmotto{margin-top:auto;padding-top:14px;border-top:1px solid var(--warm-line);font-size:12px;font-weight:700;font-style:italic;color:var(--ink-soft);line-height:1.5}
+.guide-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.gmini{background:var(--stone);border:1px solid var(--warm-line);border-radius:16px;padding:18px 20px}
+.gmini h4{font-size:13.5px;font-weight:800;color:var(--ink)}
+.gmini p{font-size:12.5px;color:var(--ink-soft);margin-top:5px;line-height:1.6}
+.journey{margin-top:22px;background:var(--ink);color:#E5E2DC;border-radius:var(--radius);padding:26px 28px}
+.journey h4{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#B9CDD1;margin-bottom:14px}
+.j-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.j-item b{display:block;font-size:21px;font-weight:800;color:#fff;line-height:1.1}
+.j-item span{display:block;font-size:12px;color:#CBC7C0;margin-top:4px;line-height:1.5}
+.j-vis{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#F6E3B4;font-weight:700}
+
+/* ── WHY AMC — 8 VALUE CARDS (warm stone band) ── */
+.why{background:var(--stone);padding:84px 6vw}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1280px;margin:0 auto}
+.why-card{background:var(--white);border:1px solid var(--warm-line);border-radius:18px;padding:24px 22px;position:relative;box-shadow:0 10px 28px rgba(28,28,28,.05);display:flex;flex-direction:column}
+.why-card .wnum{position:absolute;top:20px;right:20px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--teal)}
+.why-card .wico{width:38px;height:38px;border-radius:11px;background:#E6EDEA;color:var(--kims);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px}
+.why-card h3{font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.01em;padding-right:24px}
+.why-card p{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.62}
+.why-card .wsub{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--teal);background:#EAF1F2;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.why-card .wexc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--warm-line);font-size:11px;color:#6B7280;line-height:1.55}
+
+/* ── JOBS / CAREERS (white band) ── */
+.jobs{background:var(--white);padding:84px 6vw;border-top:1px solid var(--warm-line)}
+.jobs-in{max-width:1280px;margin:0 auto}
+.jobs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.job-card{background:var(--white);border:1px solid var(--warm-line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(28,28,28,.05)}
+.job-card .jtag{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.job-card h3{font-size:19px;font-weight:800;margin-top:8px;line-height:1.22}
+.job-card p{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.62;flex:1}
+.job-apply{display:flex;align-items:center;justify-content:center;margin-top:16px;padding:11px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
+.job-apply:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
+.jobs-foot{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:20px}
+.jdocs{background:var(--stone);border:1px solid var(--warm-line);border-radius:18px;padding:22px 24px}
+.jdocs h3{font-size:15px;font-weight:800}
+.jdocs ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:12px}
+.jdocs li{font-size:13px;color:var(--ink-soft);padding-left:20px;position:relative;line-height:1.5}
+.jdocs li::before{content:'✓';position:absolute;left:0;top:0;color:var(--kims);font-weight:800;font-size:12px}
+.jlinks{background:var(--stone);border:1px solid var(--warm-line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.jlinks a{display:block;text-align:center;padding:12px 16px;border-radius:12px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.jlinks a.primary{background:var(--ink);color:#fff}
+.jlinks a.alt{background:var(--white);color:var(--ink);border:1px solid var(--warm-line)}
+.jnote{font-size:11.5px;color:#6B7280;margin-top:4px;text-align:center;line-height:1.5}
+section[id],footer[id]{scroll-margin-top:108px}
+
+@media(max-width:1160px){
+  .nav-links{display:none} .mob-ctrls{display:inline-flex}
+}
 @media(max-width:920px){
   .nav-links{display:none} .mob-ctrls{display:inline-flex}
   .util-bar{justify-content:center;font-size:10.5px;padding:6px 10px;gap:4px 12px}
@@ -165,6 +241,22 @@ footer ul a:hover{color:#fff}
   .split,.split.flip{grid-template-columns:1fr;gap:24px;margin-bottom:54px} .split.flip .s-media{order:0}
   .founder{grid-template-columns:1fr;text-align:center;justify-items:center}
   .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:920px){section[id],footer[id]{scroll-margin-top:168px}}
+@media(max-width:1080px){
+  .why-grid,.jobs-grid{grid-template-columns:repeat(2,1fr)}
+  .guide-grid{grid-template-columns:1fr}
+  .guide-extra{grid-template-columns:1fr}
+  .j-list{grid-template-columns:repeat(2,1fr)}
+  .jobs-foot{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .why-grid,.jobs-grid{grid-template-columns:1fr}
+  .j-list{grid-template-columns:1fr}
+  .jdocs ul{grid-template-columns:1fr}
+  .why,.guide,.jobs{padding:64px 6vw}
+  .band-head{margin-bottom:30px}
+  .journey{padding:22px 20px}
 }
 @media(prefers-reduced-motion:reduce){
   .slide img,.dot-btn.active i,.rev,.util-live .dot{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
@@ -179,7 +271,7 @@ footer ul a:hover{color:#fff}
     <div class="util-links">
       <a href="#apply" onclick="openModal('apply');return false" data-i18n="u_apply">Student Application</a>
       <a href="#mission" data-i18n="u_cal">2027 Calendar</a>
-      <a href="#apply" onclick="openModal('apply');return false" data-i18n="u_jobs">Careers (Head Teacher)</a>
+      <a href="#jobs" data-i18n="u_jobs">Jobs &amp; Careers</a>
       <a href="#footer" data-i18n="u_contact">Contact</a>
       <a href="#portal" onclick="openModal('portal');return false" data-i18n="u_portal">Staff / Parent Portal</a>
     </div>
@@ -191,9 +283,11 @@ footer ul a:hover{color:#fff}
     </a>
     <div class="nav-links">
       <a href="#mission" data-i18n="n_wel">Welcome</a>
+      <a href="#why" data-i18n="n_why">Why AMC</a>
       <a href="#schools" data-i18n="n_sch">Schools</a>
       <a href="#hospital" data-i18n="n_hos">LOW Hospital</a>
       <a href="#campus" data-i18n="n_cam">Campus Life</a>
+      <a href="#jobs" data-i18n="n_jobs">Jobs</a>
       <a href="#footer" data-i18n="n_con">Community</a>
       <div class="lang-seg">
         <button class="active" onclick="setLang('en')">EN</button>
@@ -202,7 +296,7 @@ footer ul a:hover{color:#fff}
       </div>
     </div>
     <div class="mob-ctrls">
-      <button onclick="setLang('en')">EN</button>
+      <button class="active" onclick="setLang('en')">EN</button>
       <button onclick="setLang('ko')">KO</button>
       <button onclick="setLang('ach')">ACH</button>
     </div>
@@ -257,7 +351,7 @@ footer ul a:hover{color:#fff}
       <h1 data-i18n="sl4_t">Be A<br>Builder</h1>
       <p data-i18n="sl4_d">Hands-on science, ICT computers, media class, and compassionate healthcare coming February 2027.</p>
       <div class="slide-actions">
-        <button class="btn-h solid" onclick="openModal('apply')" data-i18n="cta_jobs">Head Teacher Careers</button>
+        <a class="btn-h solid" href="#jobs" data-i18n="cta_jobs">Jobs &amp; Careers</a>
         <a class="btn-h ghost" href="#hospital" data-i18n="cta_hosp">Hospital Updates</a>
       </div>
     </div>
@@ -322,6 +416,158 @@ footer ul a:hover{color:#fff}
   </div>
 </section>
 
+<!-- ── BROCHURE GUIDE — KEY FACTS (White band) ── -->
+<section class="guide" id="guide">
+  <div class="guide-in">
+    <div class="band-head rev">
+      <div class="eyebrow" data-i18n="b_eye">2026 Brochure Highlights</div>
+      <h2 data-i18n="b_t">Three Schools &amp; Hospital at a Glance</h2>
+      <p data-i18n="b_d">Key facts from the 2026 brochures — Bethel Secondary, KIM’S Nursery &amp; Primary and LOW Hospital.</p>
+    </div>
+
+    <div class="guide-grid">
+      <article class="gcard bethel rev">
+        <div class="gcard-top bethel">
+          <span class="gcard-est" data-i18n="b1_est">Est. 2017</span>
+          <h3 data-i18n="b1_k">Bethel Secondary School</h3>
+          <p data-i18n="b1_sub">Boarding · Senior 1 – Senior 6 (S1–S6)</p>
+        </div>
+        <div class="gcard-body">
+          <div class="gblock"><h4 data-i18n="bc_cur_h">Curriculum</h4><p data-i18n="b1_cur">Uganda National Curriculum — O-Level (UCE) &amp; A-Level (UACE)</p></div>
+          <div class="gblock"><h4 data-i18n="bc_core_h">Core Subjects</h4><div class="chips" data-i18n="b1_core"><span>English</span><span>Maths</span><span>Chemistry</span><span>Physics</span><span>History</span><span>Geography</span><span>CRE</span></div></div>
+          <div class="gblock"><h4 data-i18n="bc_elec_h">Electives</h4><div class="chips" data-i18n="b1_elec"><span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span></div></div>
+          <div class="gblock"><h4 data-i18n="bc_life_h">Student Life</h4><p class="soft" data-i18n="b1_life">Clubs: Debate, Scripture Union, Wildlife, Music &amp; Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship</p></div>
+          <div class="gblock"><h4 data-i18n="bc_camp_h">Campus</h4><p class="soft" data-i18n="b1_cam">Science &amp; ICT labs, media class, library, dormitories, clean water, continuous light (generator), 24/7 security, school bus, church</p></div>
+          <div class="gblock"><h4 data-i18n="bc_adm_h">Admission</h4><p class="soft" data-i18n="b1_adm">After PLE · register in January (S1 &amp; S5 also February) · bring PLE or UCE results</p></div>
+          <div class="gmotto" data-i18n="b1_motto">“Be The LOVE — Give Glory To God, Make All People Happy”</div>
+        </div>
+      </article>
+
+      <article class="gcard kims rev">
+        <div class="gcard-top kims">
+          <span class="gcard-est" data-i18n="b2_est">Est. 2006</span>
+          <h3 data-i18n="b2_k">KIM’S Nursery &amp; Primary School</h3>
+          <p data-i18n="b2_sub">Nursery – Primary 7 · Day or Boarding</p>
+        </div>
+        <div class="gcard-body">
+          <div class="gblock"><h4 data-i18n="b2_nur_h">Nursery (K1–K3)</h4><p class="soft" data-i18n="b2_nur">Reading, writing, numbers, music and Bible stories</p></div>
+          <div class="gblock"><h4 data-i18n="b2_pri_h">Primary (P1–P7)</h4><div class="chips" data-i18n="b2_pri"><span>English</span><span>Maths</span><span>Science</span><span>Social Studies</span><span>Religious Education</span><span>Local Language</span><span>Basic ICT</span></div></div>
+          <div class="gblock"><h4 data-i18n="b2_sp_h">Special Programmes</h4><p class="soft" data-i18n="b2_sp">Daily devotions &amp; Bible study · Life skills &amp; hygiene education · Music, dance &amp; drama · Evening studies (boarding only)</p></div>
+          <div class="gblock"><h4 data-i18n="bc_life_h">Student Life</h4><p class="soft" data-i18n="b2_life">Music &amp; Drama, Art, Scripture Union · Football, Athletics · Class Prefect</p></div>
+          <div class="gblock"><h4 data-i18n="bc_camp_h">Campus</h4><p class="soft" data-i18n="b2_cam">Spacious classrooms, library, dormitories, clean water, continuous light (generator), 24/7 security, football field, school bus, church · LOW Hospital nearby (planned 2027)</p></div>
+          <div class="gblock"><h4 data-i18n="bc_adm_h">Admission</h4><p class="soft" data-i18n="b2_adm">Register before Term 1 opens · bring the child’s last school report · scholarships for top students and families needing fee help</p></div>
+          <div class="gmotto" data-i18n="b2_motto">“KIM’s LOVE — Give Glory To God, Make All People Happy”</div>
+        </div>
+      </article>
+
+      <article class="gcard low rev">
+        <div class="gcard-top low">
+          <span class="gcard-est" data-i18n="b3_est">Opening Feb 2027</span>
+          <h3 data-i18n="b3_k">LOW Hospital</h3>
+          <p data-i18n="b3_sub">Planned Opening · February 2027</p>
+        </div>
+        <div class="gcard-body">
+          <div class="gblock"><h4 data-i18n="bc_status_h">Status</h4><p class="soft" data-i18n="b3_status">Building completed and most equipment in place. A medical team from Bethesda, a Korean-run hospital about 8 hours away, visits in late January 2027.</p></div>
+          <div class="gblock"><h4 data-i18n="bc_cost_h">Cost</h4><p class="soft" data-i18n="b3_cost">Posted price list before treatment · No cash — pay the hospital account and receive a receipt.</p></div>
+          <div class="gblock"><h4 data-i18n="bc_until_h">Until We Open</h4><p class="soft" data-i18n="b3_until">Until we open, please go to your nearest working health centre or hospital.</p></div>
+          <div class="gblock"><h4 data-i18n="bc_why_h">Why Here</h4><p class="soft" data-i18n="b3_why">Malaria and typhoid are common here, and care is far away.</p></div>
+          <div class="gmotto" data-i18n="b3_motto">“Give Glory To God, Make All People Happy”</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="guide-extra">
+      <div class="gmini rev"><h4 data-i18n="b4_1_t">LOW Kindergarten</h4><p data-i18n="b4_1_d">Built close to home because small children were walking several kilometres to school alone.</p></div>
+      <div class="gmini rev"><h4 data-i18n="b4_2_t">LOW Vocational School</h4><p data-i18n="b4_2_d">Running now: sewing and media. Being pursued: carpentry and car repair.</p></div>
+      <div class="gmini rev"><h4 data-i18n="b4_3_t">Church &amp; Wells</h4><p data-i18n="b4_3_d">Worship, church building and well digging go hand in hand with the schools and the hospital.</p></div>
+    </div>
+
+    <div class="journey rev">
+      <h4 data-i18n="b5_k">Our Journey</h4>
+      <div class="j-list">
+        <div class="j-item"><b>2005</b><span data-i18n="b5_1">Dingidi Jesus Village — begun by the late Pastor Jongsung Kim and Sungkook Han</span></div>
+        <div class="j-item"><b>2006</b><span data-i18n="b5_2">KIM’S Nursery &amp; Primary School</span></div>
+        <div class="j-item"><b>2017</b><span data-i18n="b5_3">Bethel Secondary School</span></div>
+        <div class="j-item"><b>2027</b><span data-i18n="b5_4">LOW Hospital — planned opening February</span></div>
+      </div>
+      <div class="j-vis" data-i18n="b5_vision">Our vision: to send out 100 African missionaries</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY AMC — 8 VALUES (Heritage stone band) ── -->
+<section class="why" id="why">
+  <div class="band-head rev">
+    <div class="eyebrow" data-i18n="w_eye">Why AMC</div>
+    <h2 data-i18n="w_t">Eight Reasons Families Choose AMC</h2>
+    <p data-i18n="w_d">The heart of a private Christian academy, with transparent cashless operations and child-centred growth records.</p>
+  </div>
+  <div class="why-grid">
+    <article class="why-card rev"><span class="wnum">01</span><div class="wico">✝</div><h3 data-i18n="w1_t">Private Christian Academy</h3><p data-i18n="w1_d">Faith, Excellence, Integrity, Discipline, Service, Leadership — with daily devotions, weekly chapel and Bible study. Every family is welcome.</p></article>
+    <article class="why-card rev"><span class="wnum">02</span><div class="wico">⚡</div><h3 data-i18n="w2_t">On-Campus Electricity &amp; Library</h3><p data-i18n="w2_d">Reliable clean water, continuous light (with generator) and a fully stocked library support evening study and guided prep.</p></article>
+    <article class="why-card rev"><span class="wnum">03</span><div class="wico">🏥</div><h3 data-i18n="w3_t">LOW Hospital (Feb 2027 Target)</h3><p data-i18n="w3_d">The on-campus hospital building is completed with most equipment in place, planned to open February 2027 — posted prices and receipt-only payment.</p></article>
+    <article class="why-card rev"><span class="wnum">04</span><div class="wico">📘</div><h3 data-i18n="w4_t">Original NCDC-Aligned AI Workbooks</h3><p data-i18n="w4_d">Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 100% original content, reviewed by our teachers.</p></article>
+    <article class="why-card rev"><span class="wnum">05</span><div class="wico">💳</div><h3 data-i18n="w5_t">Zero Cash · All-Inclusive SchoolPay</h3><p data-i18n="w5_d">A single SchoolPay payment — no extra cash sales at school.</p><span class="wsub" data-i18n="w5_s">2027 fee schedule coming soon</span><p class="wexc" data-i18n="w5_x">Includes basic on-campus outpatient care, essential medicines, basic tests and malaria treatment; surgery, long hospital stays and external high-cost referrals are separate after guardian consent.</p></article>
+    <article class="why-card rev"><span class="wnum">06</span><div class="wico">📊</div><h3 data-i18n="w6_t">Monthly Student &amp; Parent Growth Reports</h3><p data-i18n="w6_d">A private monthly report: attendance, progress, character growth and the current SchoolPay balance.</p></article>
+    <article class="why-card rev"><span class="wnum">07</span><div class="wico">🗓</div><h3 data-i18n="w7_t">No Holiday Coaching (MoES Compliant)</h3><p data-i18n="w7_d">Guided Prep &amp; AI Revision stay inside term time; holidays are for home review packs — following the Ministry of Education and Sports directive.</p></article>
+    <article class="why-card rev"><span class="wnum">08</span><div class="wico">📜</div><h3 data-i18n="w8_t">MoES MES/ADM/078 Transparent Fee Policy</h3><p data-i18n="w8_d">MoES directive of 13 Oct 2026: every registered candidate sits UNEB exams; unpaid balances go through the Head Teacher’s official report and are cleared on full payment, with no extra fines.</p></article>
+  </div>
+</section>
+
+<!-- ── JOBS / CAREERS (White band) ── -->
+<section class="jobs" id="jobs">
+  <div class="jobs-in">
+    <div class="band-head rev">
+      <div class="eyebrow" data-i18n="j_eye">Jobs at AMC</div>
+      <h2 data-i18n="j_t">Work With Us</h2>
+      <p data-i18n="j_d">We are recruiting for Bethel Secondary, KIM’S Nursery &amp; Primary and LOW Hospital.</p>
+    </div>
+    <div class="jobs-grid">
+      <article class="job-card rev">
+        <span class="jtag">01</span>
+        <h3 data-i18n="j1_role">Head Teacher</h3>
+        <p data-i18n="j1_d">Overall leadership of the school: academics, staff, character and transparent daily operations.</p>
+        <a class="job-apply" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec?apply=headteacher" data-i18n="j_apply">Apply →</a>
+      </article>
+      <article class="job-card rev">
+        <span class="jtag">02</span>
+        <h3 data-i18n="j2_role">Deputy Head Teacher</h3>
+        <p data-i18n="j2_d">Supports the Head Teacher in academics, student welfare and daily school operations.</p>
+        <a class="job-apply" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec?apply=deputyheadteacher" data-i18n="j_apply">Apply →</a>
+      </article>
+      <article class="job-card rev">
+        <span class="jtag">03</span>
+        <h3 data-i18n="j3_role">Teachers</h3>
+        <p data-i18n="j3_d">Subject teachers for Bethel Secondary and KIM’S Nursery &amp; Primary — Maths, sciences, languages and humanities.</p>
+        <a class="job-apply" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec?apply=teacher" data-i18n="j_apply">Apply →</a>
+      </article>
+      <article class="job-card rev">
+        <span class="jtag">04</span>
+        <h3 data-i18n="j4_role">Support Staff</h3>
+        <p data-i18n="j4_d">Dormitory, kitchen, security, office and campus support roles.</p>
+        <a class="job-apply" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec?apply=staff" data-i18n="j_apply">Apply →</a>
+      </article>
+    </div>
+    <div class="jobs-foot">
+      <div class="jdocs rev">
+        <h3 data-i18n="jd_t">What to Prepare</h3>
+        <ul>
+          <li data-i18n="jd_1">NIRA National ID</li>
+          <li data-i18n="jd_2">LC1 recommendation letter</li>
+          <li data-i18n="jd_3">Police criminal record clearance certificate</li>
+          <li data-i18n="jd_4">Two referees</li>
+          <li data-i18n="jd_5">Teacher qualification / MoES registration (teaching roles)</li>
+        </ul>
+      </div>
+      <div class="jlinks rev">
+        <a class="primary" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec?apply=student" data-i18n="j_stu">Student Application →</a>
+        <a class="alt" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec" data-i18n="j_port">Open AMC Portal →</a>
+        <p class="jnote" data-i18n="j_note">Online application portal opens directly in AMC School Manager.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── FOUNDER VISION ── -->
 <div class="founder-wrap">
   <section class="founder rev">
@@ -355,7 +601,7 @@ footer ul a:hover{color:#fff}
       <h4 data-i18n="ft_h2">Admissions</h4>
       <ul>
         <li><a href="#apply" onclick="openModal('apply');return false" data-i18n="u_apply">Student Application</a></li>
-        <li><a href="#apply" onclick="openModal('apply');return false" data-i18n="u_jobs">Careers (Head Teacher)</a></li>
+        <li><a href="#jobs" data-i18n="u_jobs">Jobs &amp; Careers</a></li>
         <li><a href="#portal" onclick="openModal('portal');return false" data-i18n="u_portal">Staff / Parent Portal</a></li>
       </ul>
     </div>
@@ -443,13 +689,13 @@ document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
 const I18N = {
   en: {
     u_live:'<i class="dot"></i> Term 1 Opens Feb 1, 2027 · Now Enrolling',
-    u_apply:'Student Application', u_cal:'2027 Calendar', u_jobs:'Careers (Head Teacher)', u_contact:'Contact', u_portal:'Staff / Parent Portal',
-    n_wel:'Welcome', n_sch:'Schools', n_hos:'LOW Hospital', n_cam:'Campus Life', n_con:'Community',
+    u_apply:'Student Application', u_cal:'2027 Calendar', u_jobs:'Jobs & Careers', u_contact:'Contact', u_portal:'Staff / Parent Portal',
+    n_wel:'Welcome', n_why:'Why AMC', n_sch:'Schools', n_hos:'LOW Hospital', n_cam:'Campus Life', n_jobs:'Jobs', n_con:'Community',
     sl1_k:'Kilak, Northern Uganda · Est. 2005', sl1_t:'Be A<br>Disciple', sl1_d:'Serving Amuru District through Christ-centered education, LOW Hospital, churches, and clean water wells.',
     sl2_k:'Bethel Secondary School · Est. 2017', sl2_t:'Be A<br>Leader', sl2_d:'S1–S6 full boarding equipping young men and women for academic excellence and lifelong character.',
     sl3_k:'KIM’S Nursery & Primary · Est. 2006', sl3_t:'Be A<br>Discoverer', sl3_d:'K1–P7 day and boarding nurturing 232 children in a joyful, faith-filled learning family.',
     sl4_k:'Labs, Media & LOW Hospital 2027', sl4_t:'Be A<br>Builder', sl4_d:'Hands-on science, ICT computers, media class, and compassionate healthcare coming February 2027.',
-    cta_apply:'Apply Now', cta_portal:'Open Portal', cta_more:'Learn More', cta_jobs:'Head Teacher Careers', cta_hosp:'Hospital Updates',
+    cta_apply:'Apply Now', cta_portal:'Open Portal', cta_more:'Learn More', cta_jobs:'Jobs & Careers', cta_hosp:'Hospital Updates',
     m_eye:'Our Mission', m_t:'Providing Quality Christ-Centered Education In A Nurturing Community',
     m_d:'Give glory to God, make people happy. From nursery through secondary boarding to LOW Hospital and clean water — raising 100 local leaders to transform Northern Uganda.',
     c1:'Students Enrolled', c1d:'KIM’S 232 · Bethel ~150', c2:'Years of Service', c2d:'Serving Amuru since 2005', c3:'LOW Hospital', c3d:'Planned opening Feb 2027',
@@ -460,18 +706,70 @@ const I18N = {
     f_q:'“We began by sharing the gospel with local people. Now we are training them to share it themselves — through schools, healthcare, clean water and churches across Amuru District.”',
     ft_bio:'Christ-centered education, healthcare, clean water, and churches in Kilak, Amuru District, Northern Uganda.',
     ft_h1:'Schools', ft_h2:'Admissions', ft_h3:'Visit & Contact', ft_cash:'No cash received at any office · Bank / Mobile Money with receipt only',
-    ma_t:'Official Applications', ma_p:'All applications go directly into the AMC Portal — no cash, no middlemen.', ma_1:'Student Admission (Term 1 · Feb 2027) →', ma_2:'Head Teacher / Deputy / Teacher →',
-    mp_t:'AMC Staff & Parent Portal', mp_p:'Open the secure AMC app for attendance, fees, notices, and hospital records.', mp_1:'Open AMC Portal →', mp_2:'Parent & Student View →', m_close:'Close'
+    ma_t:'Official Applications', ma_p:'All applications go directly into the AMC Portal — no cash, no middlemen.', ma_1:'Student Admission (Term 1 · Feb 2027) →', ma_2:'Head Teacher →',
+    mp_t:'AMC Staff & Parent Portal', mp_p:'Open the secure AMC app for attendance, fees, notices, and hospital records.', mp_1:'Open AMC Portal →', mp_2:'Parent & Student View →', m_close:'Close',
+    w_eye:'Why AMC', w_t:'Eight Reasons Families Choose AMC',
+    w_d:'The heart of a private Christian academy, with transparent cashless operations and child-centred growth records.',
+    w1_t:'Private Christian Academy', w1_d:'Faith, Excellence, Integrity, Discipline, Service, Leadership — with daily devotions, weekly chapel and Bible study. Every family is welcome.',
+    w2_t:'On-Campus Electricity & Library', w2_d:'Reliable clean water, continuous light (with generator) and a fully stocked library support evening study and guided prep.',
+    w3_t:'LOW Hospital (Feb 2027 Target)', w3_d:'The on-campus hospital building is completed with most equipment in place, planned to open February 2027 — posted prices and receipt-only payment.',
+    w4_t:'Original NCDC-Aligned AI Workbooks', w4_d:'Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 100% original content, reviewed by our teachers.',
+    w5_t:'Zero Cash · All-Inclusive SchoolPay', w5_d:'A single SchoolPay payment — no extra cash sales at school.', w5_s:'2027 fee schedule coming soon',
+    w5_x:'Includes basic on-campus outpatient care, essential medicines, basic tests and malaria treatment; surgery, long hospital stays and external high-cost referrals are separate after guardian consent.',
+    w6_t:'Monthly Student & Parent Growth Reports', w6_d:'A private monthly report: attendance, progress, character growth and the current SchoolPay balance.',
+    w7_t:'No Holiday Coaching (MoES Compliant)', w7_d:'Guided Prep & AI Revision stay inside term time; holidays are for home review packs — following the Ministry of Education and Sports directive.',
+    w8_t:'MoES MES/ADM/078 Transparent Fee Policy', w8_d:'MoES directive of 13 Oct 2026: every registered candidate sits UNEB exams; unpaid balances go through the Head Teacher’s official report and are cleared on full payment, with no extra fines.',
+    b_eye:'2026 Brochure Highlights', b_t:'Three Schools & Hospital at a Glance',
+    b_d:'Key facts from the 2026 brochures — Bethel Secondary, KIM’S Nursery & Primary and LOW Hospital.',
+    b1_est:'Est. 2017', b1_k:'Bethel Secondary School', b1_sub:'Boarding · Senior 1 – Senior 6 (S1–S6)',
+    b1_cur:'Uganda National Curriculum — O-Level (UCE) & A-Level (UACE)',
+    b1_core:'<span>English</span><span>Maths</span><span>Chemistry</span><span>Physics</span><span>History</span><span>Geography</span><span>CRE</span>',
+    b1_elec:'<span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span>',
+    b1_life:'Clubs: Debate, Scripture Union, Wildlife, Music & Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship',
+    b1_cam:'Science & ICT labs, media class, library, dormitories, clean water, continuous light (generator), 24/7 security, school bus, church',
+    b1_adm:'After PLE · register in January (S1 & S5 also February) · bring PLE or UCE results',
+    b1_motto:'“Be The LOVE — Give Glory To God, Make All People Happy”',
+    b2_est:'Est. 2006', b2_k:'KIM’S Nursery & Primary School', b2_sub:'Nursery – Primary 7 · Day or Boarding',
+    b2_nur_h:'Nursery (K1–K3)', b2_nur:'Reading, writing, numbers, music and Bible stories',
+    b2_pri_h:'Primary (P1–P7)',
+    b2_pri:'<span>English</span><span>Maths</span><span>Science</span><span>Social Studies</span><span>Religious Education</span><span>Local Language</span><span>Basic ICT</span>',
+    b2_sp_h:'Special Programmes', b2_sp:'Daily devotions & Bible study · Life skills & hygiene education · Music, dance & drama · Evening studies (boarding only)',
+    b2_life:'Music & Drama, Art, Scripture Union · Football, Athletics · Class Prefect',
+    b2_cam:'Spacious classrooms, library, dormitories, clean water, continuous light (generator), 24/7 security, football field, school bus, church · LOW Hospital nearby (planned 2027)',
+    b2_adm:'Register before Term 1 opens · bring the child’s last school report · scholarships for top students and families needing fee help',
+    b2_motto:'“KIM’s LOVE — Give Glory To God, Make All People Happy”',
+    b3_est:'Opening Feb 2027', b3_k:'LOW Hospital', b3_sub:'Planned Opening · February 2027',
+    b3_status:'Building completed and most equipment in place. A medical team from Bethesda, a Korean-run hospital about 8 hours away, visits in late January 2027.',
+    b3_cost:'Posted price list before treatment · No cash — pay the hospital account and receive a receipt.',
+    b3_until:'Until we open, please go to your nearest working health centre or hospital.',
+    b3_why:'Malaria and typhoid are common here, and care is far away.',
+    b3_motto:'“Give Glory To God, Make All People Happy”',
+    bc_cur_h:'Curriculum', bc_core_h:'Core Subjects', bc_elec_h:'Electives', bc_life_h:'Student Life', bc_camp_h:'Campus', bc_status_h:'Status', bc_cost_h:'Cost', bc_until_h:'Until We Open', bc_why_h:'Why Here', bc_adm_h:'Admission',
+    b4_1_t:'LOW Kindergarten', b4_1_d:'Built close to home because small children were walking several kilometres to school alone.',
+    b4_2_t:'LOW Vocational School', b4_2_d:'Running now: sewing and media. Being pursued: carpentry and car repair.',
+    b4_3_t:'Church & Wells', b4_3_d:'Worship, church building and well digging go hand in hand with the schools and the hospital.',
+    b5_k:'Our Journey', b5_1:'Dingidi Jesus Village — begun by the late Pastor Jongsung Kim and Sungkook Han',
+    b5_2:'KIM’S Nursery & Primary School', b5_3:'Bethel Secondary School', b5_4:'LOW Hospital — planned opening February',
+    b5_vision:'Our vision: to send out 100 African missionaries',
+    j_eye:'Jobs at AMC', j_t:'Work With Us', j_d:'We are recruiting for Bethel Secondary, KIM’S Nursery & Primary and LOW Hospital.',
+    j1_role:'Head Teacher', j1_d:'Overall leadership of the school: academics, staff, character and transparent daily operations.',
+    j2_role:'Deputy Head Teacher', j2_d:'Supports the Head Teacher in academics, student welfare and daily school operations.',
+    j3_role:'Teachers', j3_d:'Subject teachers for Bethel Secondary and KIM’S Nursery & Primary — Maths, sciences, languages and humanities.',
+    j4_role:'Support Staff', j4_d:'Dormitory, kitchen, security, office and campus support roles.', j_apply:'Apply →',
+    jd_t:'What to Prepare', jd_1:'NIRA National ID', jd_2:'LC1 recommendation letter', jd_3:'Police criminal record clearance certificate', jd_4:'Two referees',
+    jd_5:'Teacher qualification / MoES registration (teaching roles)',
+    j_note:'Online application portal opens directly in AMC School Manager.', j_stu:'Student Application →', j_port:'Open AMC Portal →',
+    ma_3:'Deputy Head Teacher →', ma_4:'Teachers →', ma_5:'Support Staff →'
   },
   ko: {
     u_live:'<i class="dot"></i> 2027년 2월 1일 1학기 개학 · 신입생·교사 모집 중',
-    u_apply:'신입생 입학 지원', u_cal:'2027 학사일정', u_jobs:'채용 (Head Teacher)', u_contact:'연락처', u_portal:'교직원 · 학부모 포털',
-    n_wel:'소개', n_sch:'학교 안내', n_hos:'LOW 병원', n_cam:'캠퍼스 생활', n_con:'공동체',
+    u_apply:'신입생 입학 지원', u_cal:'2027 학사일정', u_jobs:'채용 · 구인', u_contact:'연락처', u_portal:'교직원 · 학부모 포털',
+    n_wel:'소개', n_why:'왜 AMC', n_sch:'학교 안내', n_hos:'LOW 병원', n_cam:'캠퍼스 생활', n_jobs:'채용', n_con:'공동체',
     sl1_k:'우간다 북부 아무루 킬락 · 2005년 설립', sl1_t:'하나님의<br>제자가 되다', sl1_d:'복음 안의 교육과 LOW 병원, 교회, 깨끗한 우물로 아무루 지역을 섬깁니다.',
     sl2_k:'Bethel 중등학교 · 2017년 설립', sl2_t:'지역을 세우는<br>리더가 되다', sl2_d:'S1~S6 전원 기숙 과정에서 탁월한 학업과 평생의 인성을 기릅니다.',
     sl3_k:'KIM’S 유치원 · 초등학교 · 2006년 설립', sl3_t:'배움을 즐기는<br>탐험가가 되다', sl3_d:'K1~P7 통학·기숙 232명의 아이들이 따뜻한 믿음의 가정에서 자랍니다.',
     sl4_k:'과학·미디어 실습 & LOW 병원 2027', sl4_t:'내일을 짓는<br>건축가가 되다', sl4_d:'실습 중심 교육과 2027년 2월 개원할 지역 병원이 함께 세워지고 있습니다.',
-    cta_apply:'지금 지원하기', cta_portal:'AMC 포털 열기', cta_more:'자세히 보기', cta_jobs:'Head Teacher 채용', cta_hosp:'병원 소식',
+    cta_apply:'지금 지원하기', cta_portal:'AMC 포털 열기', cta_more:'자세히 보기', cta_jobs:'채용 정보 보기', cta_hosp:'병원 소식',
     m_eye:'우리의 사명', m_t:'따뜻한 공동체 안에서 수준 높은 기독교 교육을 전합니다',
     m_d:'하나님께 영광을, 모든 사람에게 기쁨을. 유치원부터 중등 기숙학교, LOW 병원과 우물까지 — 북우간다를 변화시킬 현지 리더 100명을 양성합니다.',
     c1:'재학생', c1d:'KIM’S 232명 · Bethel 약 150명', c2:'사역 연수', c2d:'2005년부터 아무루 섬김', c3:'LOW 병원 개원', c3d:'2027년 2월 개원 예정',
@@ -482,18 +780,70 @@ const I18N = {
     f_q:'“현지 사람들에게 복음을 전하는 일로 시작했습니다. 이제는 학교와 병원, 깨끗한 물과 교회를 통해 그들이 스스로 복음을 전하도록 세워 가고 있습니다.”',
     ft_bio:'우간다 북부 아무루 킬락의 기독교 교육 · 의료 · 우물 · 교회 사역 공동체.',
     ft_h1:'학교 · 병원', ft_h2:'입학 · 채용', ft_h3:'오시는 길 · 연락', ft_cash:'사무실 현금 수납 금지 · 은행/모바일머니 영수증 필수',
-    ma_t:'공식 지원 안내', ma_p:'모든 지원은 AMC 포털로 직접 접수됩니다. (현금·중개인 없음)', ma_1:'신입생 입학 지원 (2027 1학기) →', ma_2:'Head Teacher / Deputy / 교사 지원 →',
-    mp_t:'AMC 교직원 · 학부모 포털', mp_p:'출결, 학비, 공지사항, 병원 기록은 안전한 AMC 앱에서 확인하세요.', mp_1:'AMC 포털 열기 →', mp_2:'학부모 · 학생 조회 →', m_close:'닫기'
+    ma_t:'공식 지원 안내', ma_p:'모든 지원은 AMC 포털로 직접 접수됩니다. (현금·중개인 없음)', ma_1:'신입생 입학 지원 (2027 1학기) →', ma_2:'Head Teacher 지원 →',
+    mp_t:'AMC 교직원 · 학부모 포털', mp_p:'출결, 학비, 공지사항, 병원 기록은 안전한 AMC 앱에서 확인하세요.', mp_1:'AMC 포털 열기 →', mp_2:'학부모 · 학생 조회 →', m_close:'닫기',
+    w_eye:'WHY AMC', w_t:'가정이 AMC를 선택하는 8가지 이유',
+    w_d:'기독교 사립학교의 정신 위에 투명한 무현금 운영과 아이 중심 성장 기록을 더합니다.',
+    w1_t:'기독교 사립학교 (Private Christian Academy)', w1_d:'신앙·탁월·정직·절제·섬김·리더십 — 매일 묵상과 매주 채플, 성경 공부가 함께합니다. 모든 가정을 환영합니다.',
+    w2_t:'교내 전기 · 도서관 완비', w2_d:'깨끗한 물과 끊기지 않는 전기(발전기), 장서가 넉넉한 도서관이 저녁 학습과 Guided Prep을 받칩니다.',
+    w3_t:'LOW 병원 (2027년 2월 개원 목표)', w3_d:'교내 병원 건물은 완공되어 대부분의 장비가 들어와 있으며, 2027년 2월 개원을 목표로 합니다. 진료비 정가 공개·영수증 원칙.',
+    w4_t:'NCDC 연계 오리지널 AI 워크북', w4_d:'Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 현지 교사 검수를 거친 100% 오리지널 학습 자료.',
+    w5_t:'Zero Cash · 올인클루시브 SchoolPay', w5_d:'SchoolPay 단일 결제 — 교내 현장 판매·추가 현금 수납 없음.', w5_s:'2027 학비표 곧 공지',
+    w5_x:'기본 포함: 교내 외래 진료·상비약·기초 검사·말라리아 기본 처치. 수술·장기 입원·외부 병원 전원 등 고액 치료는 보호자 동의 후 별도 실비입니다.',
+    w6_t:'월 1회 학생·학부모 성장 리포트', w6_d:'출석률, 학습 성취, 인성·생활, 현재 SchoolPay 잔액을 비공개 월간 리포트로 전합니다.',
+    w7_t:'방학 코칭 없음 (MoES 준수)', w7_d:'Guided Prep과 AI 복습은 정규 학기 안에서만 진행하고, 방학에는 가정 복습북만 나눠 드립니다 — 교육부 지침 준수.',
+    w8_t:'MoES MES/ADM/078 투명 학비 정책', w8_d:'2026년 10월 13일 교육부 지침: 등록된 모든 수험생은 UNEB 시험에 응시합니다. 미납은 Head Teacher가 공식 통보하며, 완납 후 추가 벌금 없이 해제됩니다.',
+    b_eye:'2026 브로셔 요약', b_t:'브로셔 3종 핵심 정보 한눈에 보기',
+    b_d:'Bethel 중등학교, KIM’S 유치원·초등학교, LOW 병원 — 2026 브로셔의 핵심 내용을 한곳에 정리했습니다.',
+    b1_est:'2017년 설립', b1_k:'Bethel Secondary School', b1_sub:'기숙 · Senior 1 – Senior 6 (S1~S6)',
+    b1_cur:'우간다 국가 교육과정 — O-Level (UCE) · A-Level (UACE)',
+    b1_core:'<span>영어</span><span>수학(Maths)</span><span>화학</span><span>물리</span><span>역사</span><span>지리</span><span>CRE(기독교 종교교육)</span>',
+    b1_elec:'<span>농업</span><span>ICT</span><span>창업</span><span>미술</span><span>미디어</span>',
+    b1_life:'동아리: 토론, 성경연구회(Scripture Union), 야생동물, 음악·연극 · 운동: 축구, 육상, 배구 · 리더십: 전교회(Prefect Body), 학생회, 또래 멘토링',
+    b1_cam:'과학·ICT 실험실, 미디어실, 도서관, 기숙사, 깨끗한 물, 끊기지 않는 전기(발전기), 24시간 경비, 스쿨버스, 교회',
+    b1_adm:'PLE(초등졸업시험) 합격 후 지원 · 1월 등록(중1·고1은 2월 추가 등록) · PLE 또는 UCE 성적표 지참',
+    b1_motto:'“Be The LOVE — 하나님께 영광을, 모든 사람에게 기쁨을”',
+    b2_est:'2006년 설립', b2_k:'KIM’S Nursery & Primary School', b2_sub:'유치원 – Primary 7 · 통학 또는 기숙',
+    b2_nur_h:'유치원 (K1~K3)', b2_nur:'읽기, 쓰기, 숫자, 음악, 성경 이야기',
+    b2_pri_h:'초등 (P1~P7)',
+    b2_pri:'<span>영어</span><span>수학(Maths)</span><span>과학</span><span>사회</span><span>종교교육</span><span>지역어</span><span>기초 ICT</span>',
+    b2_sp_h:'특별 프로그램', b2_sp:'매일 묵상·성경 공부 · 생활 기술·위생 교육 · 음악·춤·연극 · 저녁 학습(기숙생)',
+    b2_life:'음악·연극, 미술, 성경연구회 · 축구, 육상 · 학급 반장(Class Prefect)',
+    b2_cam:'넓은 교실, 도서관, 기숙사, 깨끗한 물, 끊기지 않는 전기(발전기), 24시간 경비, 운동장, 스쿨버스, 교회 · LOW 병원 인근(2027 예정)',
+    b2_adm:'1학기 개학 전 등록 · 최근 학교 성적표 지참 · 성적 우수·학비 지원이 필요한 가정을 위한 장학 혜택',
+    b2_motto:'“KIM’s LOVE — 하나님께 영광을, 모든 사람에게 기쁨을”',
+    b3_est:'2027년 2월 개원', b3_k:'LOW Hospital', b3_sub:'개원 목표 · 2027년 2월',
+    b3_status:'건물 공사 완료, 주요 장비 대부분 입고. 약 8시간 거리의 한국인 운영 병원 베데스다 의료팀이 2027년 1월 말 방문합니다.',
+    b3_cost:'진료 전 게시된 정가표 확인 · 현금 수납 없음 — 병원 계좌 입금 후 영수증 발급',
+    b3_until:'개원 전까지는 가까운 보건소나 병원을 이용해 주세요.',
+    b3_why:'이 지역에는 말라리아와 장티푸스가 잦은데 의료 시설은 멀리 있습니다.',
+    b3_motto:'“하나님께 영광을, 모든 사람에게 기쁨을”',
+    bc_cur_h:'교육과정', bc_core_h:'핵심 과목', bc_elec_h:'선택 과목', bc_life_h:'학생 생활', bc_camp_h:'교내 시설', bc_status_h:'현황', bc_cost_h:'진료비', bc_until_h:'개원 전 안내', bc_why_h:'세운 이유', bc_adm_h:'입학 안내',
+    b4_1_t:'LOW Kindergarten', b4_1_d:'작은 아이들이 홀로 몇 킬로미터를 걸어 통학하던 길을 줄이기 위해 집 가까이에 세웠습니다.',
+    b4_2_t:'LOW Vocational School', b4_2_d:'현재 운영: 재봉·미디어. 추진 중: 목공·자동차 수리.',
+    b4_3_t:'교회와 우물', b4_3_d:'예배, 교회 건축, 우물 파기는 학교·병원 사역과 함께 이어집니다.',
+    b5_k:'걸어온 길', b5_1:'Dingidi Jesus Village — 고(故) Jongsung Kim 목사와 한성국 대표가 시작',
+    b5_2:'KIM’S 유치원·초등학교', b5_3:'Bethel 중등학교', b5_4:'LOW 병원 — 2월 개원 목표',
+    b5_vision:'비전: 아프리카 선교사 100명을 세웁니다',
+    j_eye:'AMC 채용', j_t:'함께 일할 분을 모십니다', j_d:'Bethel 중등학교, KIM’S 유치원·초등학교, LOW 병원에서 일할 교직원을 모집합니다.',
+    j1_role:'Head Teacher (교장)', j1_d:'학교 전반의 학업·교직원·인성·투명한 일상 운영을 총괄합니다.',
+    j2_role:'Deputy Head Teacher (부교장)', j2_d:'Head Teacher를 도와 학업, 학생 복지, 일상 운영을 맡습니다.',
+    j3_role:'Teachers (교사)', j3_d:'Bethel 중등·KIM’S 초등의 과목 교사 — 수학(Maths), 과학, 언어, 인문 교과.',
+    j4_role:'Support Staff (지원 스태프)', j4_d:'기숙사, 급식, 경비, 사무, 캠퍼스 지원 업무.', j_apply:'지원하기 →',
+    jd_t:'필수 제출 서류', jd_1:'NIRA 신분증 (우간다 국가 신분 ID)', jd_2:'LC1 추천서', jd_3:'경찰 범죄경력증명서', jd_4:'추천인 2명',
+    jd_5:'교사 자격증 / MoES 등록증 (교사 지원 시)',
+    j_note:'온라인 지원 포털이 AMC School Manager에서 바로 열립니다.', j_stu:'신입생 입학 지원 →', j_port:'AMC 포털 열기 →',
+    ma_3:'Deputy Head Teacher 지원 →', ma_4:'교사(Teachers) 지원 →', ma_5:'지원 스태프(Support Staff) 지원 →'
   },
   ach: {
     u_live:'<i class="dot"></i> Term 1 Cako Feb 1, 2027 · Cone Kwan Tye',
-    u_apply:'Cone Kwan', u_cal:'Kaleda 2027', u_jobs:'Tic (Head Teacher)', u_contact:'Kube', u_portal:'Portal pa Tic / Lanyodo',
-    n_wel:'Kop', n_sch:'Cukule', n_hos:'Ot Yat LOW', n_cam:'Kwo i Cukul', n_con:'Gang Wa',
+    u_apply:'Cone Kwan', u_cal:'Kaleda 2027', u_jobs:'Tic', u_contact:'Kube', u_portal:'Portal pa Tic / Lanyodo',
+    n_wel:'Kop', n_why:'Pingo AMC', n_sch:'Cukule', n_hos:'Ot Yat LOW', n_cam:'Kwo i Cukul', n_jobs:'Tic', n_con:'Gang Wa',
     sl1_k:'Kilak, Amuru · Ocako 2005', sl1_t:'Bed<br>Lakwena', sl1_d:'Tic i Amuru ki kwan, Ot Yat LOW, kanica ki pii maleng.',
     sl2_k:'Bethel Secondary · Ocako 2017', sl2_t:'Bed<br>Latela', sl2_d:'S1–S6 boarding me yubu lutino pi kwan ma ber ki kwo maleng.',
     sl3_k:'KIM’S Primary · Ocako 2006', sl3_t:'Bed<br>Lanyen', sl3_d:'K1–P7 day & boarding (lutino 232) i ot maro ki niye.',
     sl4_k:'Labs, Media & Ot Yat LOW 2027', sl4_t:'Bed<br>Lager', sl4_d:'Science, ICT, media ki kony me yoto kom bino Feb 2027.',
-    cta_apply:'Cone Kombedi', cta_portal:'Yab Portal', cta_more:'Nen Mapol', cta_jobs:'Tic Head Teacher', cta_hosp:'Kop me Ot Yat',
+    cta_apply:'Cone Kombedi', cta_portal:'Yab Portal', cta_more:'Nen Mapol', cta_jobs:'Tic', cta_hosp:'Kop me Ot Yat',
     m_eye:'Tic Wa', m_t:'Miyo Kwan ma Ber i Gang pa Niye',
     m_d:'Deyo bot Lubanga, yomcwiny bot dano — me dongo lutela 100 me loko Amuru ki Uganda.',
     c1:'Lutino Kwan', c1d:'KIM’S 232 · Bethel ~150', c2:'Mwaka me Tic', c2d:'Cakke 2005 i Amuru', c3:'Ot Yat LOW', c3d:'Yabo Feb 2027',
@@ -504,14 +854,66 @@ const I18N = {
     f_q:'“Wacako ki tito Lok pa Lubanga. Kombedi wapwonyo jo me gang me tito gi — ki cukul, ot yat, pii maleng ki kanica.”',
     ft_bio:'Kwan, ot yat, pii maleng ki kanica i Kilak, Amuru.',
     ft_h1:'Cukule', ft_h2:'Cone', ft_h3:'Kube', ft_cash:'Pe kijolo cente i office · Bank / Mobile Money ki receipt keken',
-    ma_t:'Cone Kwan ki Tic', ma_p:'Cone ducu cito i AMC Portal.', ma_1:'Cone Latin Kwan (2027) →', ma_2:'Cone Head Teacher / Teacher →',
-    mp_t:'AMC Portal', mp_p:'Yab AMC App pi attendance, fees ki notices.', mp_1:'Yab AMC Portal →', mp_2:'Nen pa Lanyodo →', m_close:'Lor'
+    ma_t:'Cone Kwan ki Tic', ma_p:'Cone ducu cito i AMC Portal.', ma_1:'Cone Latin Kwan (2027) →', ma_2:'Cone Head Teacher →',
+    mp_t:'AMC Portal', mp_p:'Yab AMC App pi attendance, fees ki notices.', mp_1:'Yab AMC Portal →', mp_2:'Nen pa Lanyodo →', m_close:'Lor',
+    w_eye:'Pingo AMC', w_t:'Pingo ma Lanyodo Yero AMC (8)',
+    w_d:'Cukul pa Lubanga ma ber — tic ma ler, pe cente i office, ki report pa lutino dwe ducu.',
+    w1_t:'Cukul pa Lubanga (Private Christian Academy)', w1_d:'Faith, Excellence, Integrity, Discipline, Service, Leadership — ki lega nino ducu, chapel cawa ki Baibul. Gang ducu wabikwole.',
+    w2_t:'Lanyut & Library i Campus', w2_d:'Pii maleng, lanyut ma pe tok (ki generator) ki library ma pong — pi kwan me odiko.',
+    w3_t:'Ot Yat LOW (Feb 2027 Target)', w3_d:'Ot otum, jami yat pol ngene tye; kitye ka gi gero yabo Feb 2027 — wel yat maleng ki receipt keken.',
+    w4_t:'AI Workbooks ma NCDC-Aligned', w4_d:'Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 100% pa wa, ayeru kede.',
+    w5_t:'Zero Cash · All-Inclusive SchoolPay', w5_d:'SchoolPay acel — pe cente i office, pe kijolo jami yonge.', w5_s:'2027 fee schedule coming soon',
+    w5_x:'Kwede yat ma yot i campus, yat mogo, neno yot ki malaria; surgery, bedo i ot yat malac, nyako i ot yat mukene — ki yee pa lanyodo.',
+    w6_t:'Report pa Lanyodo ki Lanyodo dwe ducu', w6_d:'Report dwe ducu: attendance, dong kwan, kwo maleng ki balance SchoolPay.',
+    w7_t:'No Holiday Coaching (MoES Compliant)', w7_d:'Guided Prep & AI Revision ci i term-time keken; odiko — review book i gang — macalo MoES.',
+    w8_t:'MoES MES/ADM/078 Transparent Fee Policy', w8_d:'Kik pa MoES (13 Oct 2026): lutino ducu ma kicoyo cigi UNEB; Head Teacher tito wel ma pe kul; nongo result ka kiculo ducu, pe ki ka mul.',
+    b_eye:'Brochure 2026', b_t:'Ngec Apoka i Brochure (3)',
+    b_d:'Ngec me Bethel Secondary, KIM’S Nursery & Primary ki Ot Yat LOW — ki brochure pa 2026.',
+    b1_est:'Ocako 2017', b1_k:'Bethel Secondary School', b1_sub:'Boarding · Senior 1 – Senior 6 (S1–S6)',
+    b1_cur:'Uganda National Curriculum — O-Level (UCE) & A-Level (UACE)',
+    b1_core:'<span>English</span><span>Maths</span><span>Chemistry</span><span>Physics</span><span>History</span><span>Geography</span><span>CRE</span>',
+    b1_elec:'<span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span>',
+    b1_life:'Clubs: Debate, Scripture Union, Wildlife, Music & Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship',
+    b1_cam:'Science & ICT labs, media class, library, ot nindo, pii maleng, lanyut (generator), security 24/7, school bus, kanica',
+    b1_adm:'Ka PLE otum · cwano i January (S1 & S5 February) · bring PLE or UCE results',
+    b1_motto:'“Be The LOVE — Give Glory To God, Make All People Happy”',
+    b2_est:'Ocako 2006', b2_k:'KIM’S Nursery & Primary School', b2_sub:'Nursery – Primary 7 · Day or Boarding',
+    b2_nur_h:'Nursery (K1–K3)', b2_nur:'Kwano, coyo, namba, wer ki nyig lok pa Baibul',
+    b2_pri_h:'Primary (P1–P7)',
+    b2_pri:'<span>English</span><span>Maths</span><span>Science</span><span>Social Studies</span><span>Religious Education</span><span>Local Language</span><span>ICT</span>',
+    b2_sp_h:'Programmes mapat', b2_sp:'Lega nino ducu & Baibul · Life skills & hygiene · Wer, mamiti & drama · Evening studies (boarding only)',
+    b2_life:'Music & Drama, Art, Scripture Union · Football, Athletics · Class Prefect',
+    b2_cam:'Classroom mapol, library, ot nindo, pii maleng, lanyut (generator), security 24/7, football field, school bus, kanica · LOW Hospital cok (pl. 2027)',
+    b2_adm:'Cone pi Term 1 · bring last school report · scholarships pi lutino ma ber ki jo ma ite culo',
+    b2_motto:'“KIM’s LOVE — Give Glory To God, Make All People Happy”',
+    b3_est:'Yabo Feb 2027', b3_k:'Ot Yat LOW', b3_sub:'Planned Opening · February 2027',
+    b3_status:'Ot otum, jami yat pol ngene tye. Daktari Bethesda, ot yat Korea ma tye ~8 hour mabor, bino Jan 2027.',
+    b3_cost:'Wel yat maleng ngo cik · Pe cente — culo i account pa ot yat ka nongo receipt.',
+    b3_until:'Ka ot yat pe oyabe, cit bot health centre ma cok.',
+    b3_why:'Malaria ki typhoid pol i kabedo ni, ki yat tye mabor.',
+    b3_motto:'“Give Glory To God, Make All People Happy”',
+    bc_cur_h:'Kwan', bc_core_h:'Kwan me Cukul', bc_elec_h:'Kwan ma yero', bc_life_h:'Kwo i Cukul', bc_camp_h:'Campus', bc_status_h:'Kitye Ka Tic', bc_cost_h:'Culo', bc_until_h:'Cuk Oyi', bc_why_h:'Pingo', bc_adm_h:'Cone Kwan',
+    b4_1_t:'LOW Kindergarten', b4_1_d:'Kigero cok ki gang pi lutino matino ma bene woto kilometre pol atera.',
+    b4_2_t:'LOW Vocational School', b4_2_d:'Kombedi: sewing ki media. Kitye ka yubu: carpentry ki car repair.',
+    b4_3_t:'Kanica & Pii', b4_3_d:'Lego, gero kanica ki kero pii — tic kacel ki cukule ki ot yat.',
+    b5_k:'Wot wa', b5_1:'Dingidi Jesus Village — ocakke ki late Pastor Jongsung Kim ki Sungkook Han',
+    b5_2:'KIM’S Nursery & Primary School', b5_3:'Bethel Secondary School', b5_4:'LOW Hospital — yabo Feb (plan)',
+    b5_vision:'Vision wa: coco missionari 100 me Africa',
+    j_eye:'Tic i AMC', j_t:'Tic Kacel Kodi Wa', j_d:'Wapeyo jo pi Bethel Secondary, KIM’S Nursery & Primary ki Ot Yat LOW.',
+    j1_role:'Head Teacher', j1_d:'Laloc pa cukul: kwan, tic, kwo ber ki tic ma ler nino ducu.',
+    j2_role:'Deputy Head Teacher', j2_d:'Konyo Head Teacher i kwan, kwo pa lutino ki tic nino ducu.',
+    j3_role:'Teachers', j3_d:'Lapwony pa Bethel Secondary ki KIM’S — Maths, science, lok ki humanities.',
+    j4_role:'Support Staff', j4_d:'Tic ot nindo, kec, security, office ki campus.', j_apply:'Cone →',
+    jd_t:'Dokument ma Myero Iter', jd_1:'NIRA National ID', jd_2:'Barua LC1 (recommendation)', jd_3:'Police criminal record clearance certificate', jd_4:'Referee 2',
+    jd_5:'Teacher qualification / MoES registration (pi lapwony)',
+    j_note:'Online application portal opens directly in AMC School Manager.', j_stu:'Cone Latin Kwan →', j_port:'Yab AMC Portal →',
+    ma_3:'Deputy Head Teacher →', ma_4:'Teachers →', ma_5:'Support Staff →'
   }
 };
 function setLang(code){
   LANG = I18N[code] ? code : 'en';
   document.documentElement.lang = LANG==='ko'?'ko':'en';
-  document.querySelectorAll('.lang-seg button').forEach(b=>b.classList.toggle('active', b.textContent.trim().toLowerCase()===LANG));
+  document.querySelectorAll('.lang-seg button, .mob-ctrls button').forEach(b=>b.classList.toggle('active', b.textContent.trim().toLowerCase()===LANG));
   const d = I18N[LANG];
   document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(d[k]) el.innerHTML=d[k]; });
 }
@@ -521,7 +923,7 @@ function openModal(kind){
   if (kind==='apply'){
     document.getElementById('mt').textContent = d.ma_t;
     document.getElementById('mp').textContent = d.ma_p;
-    document.getElementById('mbtns').innerHTML = `<a class="mbtn" target="_blank" href="${APP_URL}?apply=student">${d.ma_1}</a><a class="mbtn alt" target="_blank" href="${APP_URL}?apply=headteacher">${d.ma_2}</a>`;
+    document.getElementById('mbtns').innerHTML = `<a class="mbtn" target="_blank" rel="noopener" href="${APP_URL}?apply=student">${d.ma_1}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=headteacher">${d.ma_2}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=deputyheadteacher">${d.ma_3}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=teacher">${d.ma_4}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=staff">${d.ma_5}</a>`;
   } else {
     document.getElementById('mt').textContent = d.mp_t;
     document.getElementById('mp').textContent = d.mp_p;
