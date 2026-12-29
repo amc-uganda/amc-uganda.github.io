@@ -27,354 +27,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Africa Mission Crusade","alternateName":"AMC","url":"https://amc-uganda.github.io/","logo":"https://amc-uganda.github.io/assets/fish-logo.png","foundingDate":"2005","description":"Christ-centered education, healthcare, clean water and churches in Amuru District, Northern Uganda.","address":{"@type":"PostalAddress","streetAddress":"Nimule–Gulu Rd, Kilak","addressLocality":"Amuru District","addressCountry":"UG"},"department":[{"@type":"School","name":"Bethel Secondary School","foundingDate":"2017"},{"@type":"School","name":"KIM’S Nursery & Primary School","foundingDate":"2006"},{"@type":"School","name":"LOW Nursery & Primary School","alternateName":"LOW-NP"},{"@type":"Hospital","name":"LOW Hospital"}]}
 </script>
-<style>
-:root{
-  /* EXACT Heritage International School measured palette (#F4F2EF warm stone · #1C1C1C ink · slate-teal accent) */
-  --stone:#F4F2EF;
-  --white:#FFFFFF;
-  --ink:#1C1C1C;
-  --ink-soft:#4B5563;
-  --teal:#5C8E96;
-  --teal-muted:#9AB6BC;
-  --navy:#1B4D7E;
-  --kims:#1E6A56;
-  --low:#8C342E;
-  --warm-line:#DDD8D0;
-  --gold:#C9963A;
-  --radius:22px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-html[lang="ko"] body{word-break:keep-all}
-body{font-family:-apple-system,BlinkMacSystemFont,"Open Sans","Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:var(--stone);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit}
-img{display:block;max-width:100%}
-
-/* ── FIXED TOP HEADER (Heritage dual-banner style) ── */
-.site-hdr{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
-.util-bar{background:rgba(20,20,20,.92);color:#EAE7E1;font-size:12px;font-weight:600;padding:7px 5vw;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.util-live{display:inline-flex;align-items:center;gap:7px;color:#F6E3B4;font-weight:700}
-.util-live .dot{width:7px;height:7px;border-radius:50%;background:#EAB308;animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.35)}}
-.util-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.util-links a{opacity:.9;transition:color .2s,opacity .2s;white-space:nowrap}
-.util-links a:hover{color:#B9CDD1;opacity:1}
-
-.main-nav{display:flex;align-items:center;justify-content:space-between;padding:15px 5vw;color:#fff;transition:padding .3s ease}
-.site-hdr.scrolled{background:rgba(28,28,28,.96);backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.22)}
-.site-hdr.scrolled .main-nav{padding:10px 5vw}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-fish{height:34px;width:auto;object-fit:contain;filter:brightness(1.52) saturate(1.12) drop-shadow(0 2px 6px rgba(0,0,0,.4));flex-shrink:0}
-.brand-txt b{display:block;font-size:16px;letter-spacing:.09em;font-weight:800;line-height:1.06;color:#fff}
-.brand-txt span{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#D6E2E4;margin-top:2px}
-.nav-links{display:flex;align-items:center;gap:24px;font-size:13.5px;font-weight:600}
-.nav-links a{position:relative;padding:6px 0;color:#fff}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--teal-muted);transition:width .25s ease}
-.nav-links a:hover::after{width:100%}
-.lang-seg{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;background:rgba(255,255,255,.1)}
-.lang-seg button{border:0;background:transparent;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;transition:.2s}
-.lang-seg button.active{background:#fff;color:var(--ink)}
-.mob-ctrls{display:none;align-items:center;gap:6px}
-.mob-ctrls button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer}
-.mob-ctrls button.active{background:#fff;color:var(--ink);border-color:#fff}
-
-/* ── HERO AUTO-ROTATING SLIDESHOW (Heritage signature 4-slide full-bleed motion!) ── */
-.hero{position:relative;height:88vh;min-height:600px;max-height:840px;overflow:hidden;background:#161A1D;color:#fff}
-.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 1.15s cubic-bezier(.4,0,.2,1);z-index:1}
-.slide.active{opacity:1;pointer-events:auto;z-index:2}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;transform:scale(1.0);transition:transform 7.5s ease-out;filter:brightness(.68) saturate(.98);z-index:0}
-.slide.active img{transform:scale(1.09)}
-.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(18,22,25,.80) 0%,rgba(18,22,25,.40) 55%,rgba(18,22,25,.52) 100%);z-index:1;pointer-events:none}
-.slide-inner{position:relative;z-index:3;height:100%;max-width:1200px;margin:0 auto;padding:120px 6vw 80px;display:flex;flex-direction:column;justify-content:center}
-.slide-kicker{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C8DADF;opacity:0;transform:translateY(16px);transition:all .7s .2s ease}
-.slide.active .slide-kicker{opacity:1;transform:none}
-.slide h1{font-size:clamp(42px,6.8vw,84px);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-top:14px;max-width:820px;opacity:0;transform:translateY(26px);transition:all .8s .3s ease}
-.slide.active h1{opacity:1;transform:none}
-.slide p{font-size:clamp(15px,1.5vw,18px);color:rgba(255,255,255,.9);max-width:560px;margin-top:18px;opacity:0;transform:translateY(20px);transition:all .8s .45s ease}
-.slide.active p{opacity:1;transform:none}
-.slide-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(16px);transition:all .8s .58s ease}
-.slide.active .slide-actions{opacity:1;transform:none}
-.btn-h{padding:13px 26px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1.5px solid #fff;transition:all .25s;display:inline-flex;align-items:center;gap:6px}
-.btn-h.solid{background:#fff;color:var(--ink);border-color:#fff}
-.btn-h.solid:hover{background:var(--stone);transform:translateY(-2px)}
-.btn-h.ghost{background:transparent;color:#fff}
-.btn-h.ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
-
-/* Heritage chevron arrows & progress dots */
-.arrow{position:absolute;top:52%;transform:translateY(-50%);z-index:10;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,24,27,.38);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s;backdrop-filter:blur(4px)}
-.arrow:hover{background:rgba(255,255,255,.92);color:var(--ink)}
-.arrow.prev{left:22px} .arrow.next{right:22px}
-.dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:10px;align-items:center}
-.dot-btn{width:28px;height:4px;border-radius:99px;background:rgba(255,255,255,.38);border:0;cursor:pointer;overflow:hidden;position:relative;padding:0}
-.dot-btn i{position:absolute;inset:0;width:0;background:#fff;display:block}
-.dot-btn.active i{animation:fillBar 6s linear forwards}
-@keyframes fillBar{from{width:0}to{width:100%}}
-
-/* Scroll reveal */
-.rev{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
-.rev.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-
-/* ── MISSION + HERITAGE GLOBE + VERTICAL-RULE COUNTERS ── */
-.mission{background:var(--white);padding:86px 6vw 78px;text-align:center}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
-.mission h2{font-size:clamp(26px,3.3vw,40px);font-weight:800;color:var(--ink);max-width:860px;margin:12px auto 0;line-height:1.22;letter-spacing:-.015em}
-.mission p{font-size:16px;color:var(--ink-soft);max-width:720px;margin:18px auto 0}
-.globe-mark{width:64px;height:64px;border-radius:50%;background:#E6EDEA;color:var(--kims);display:flex;align-items:center;justify-content:center;font-size:28px;margin:44px auto 26px}
-.counters{display:grid;grid-template-columns:repeat(3,1fr);max-width:820px;margin:0 auto;align-items:center}
-.cnt-col{padding:8px 24px}
-.cnt-col + .cnt-col{border-left:1.5px solid var(--ink)}
-.cnt-col b{display:block;font-size:clamp(40px,4.5vw,56px);font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.02em}
-.cnt-col b span{display:inline}
-.cnt-col strong{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:10px;color:var(--ink)}
-.cnt-col small{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px}
-
-/* ── HERITAGE ALTERNATING EDITORIAL BANDS (warm stone #F4F2EF + rounded photography) ── */
-.editorial{padding:80px 6vw;max-width:1280px;margin:0 auto}
-.split{display:grid;grid-template-columns:1.08fr 1fr;gap:56px;align-items:center;margin-bottom:78px}
-.split:last-child{margin-bottom:0}
-.split.flip .s-media{order:2}
-.s-media{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 46px rgba(28,28,28,.12);aspect-ratio:16/10;background:#1C1C1C}
-.s-media img{width:100%;height:100%;object-fit:cover;object-position:center 26%;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
-.split:hover .s-media img{transform:scale(1.05)}
-.s-txt h3{font-size:clamp(26px,2.8vw,34px);font-weight:800;color:var(--ink);margin-top:10px;line-height:1.18}
-.s-txt p{font-size:15.5px;color:var(--ink-soft);margin-top:14px;line-height:1.72}
-.s-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.tag{font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--white);border:1px solid var(--warm-line);color:var(--ink)}
-.s-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--teal);padding-bottom:4px;transition:gap .2s,color .2s}
-.s-link:hover{gap:13px;color:var(--teal)}
-
-/* ── FOUNDER STRIP ── */
-.founder-wrap{background:var(--white);border-top:1px solid var(--warm-line);border-bottom:1px solid var(--warm-line)}
-.founder{max-width:1160px;margin:0 auto;padding:56px 6vw;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
-.fpic{width:94px;height:94px;border-radius:50%;object-fit:cover;border:3px solid var(--stone);box-shadow:0 8px 22px rgba(28,28,28,.12)}
-.founder h3{font-size:21px;font-weight:800}
-.founder .role{font-size:12.5px;font-weight:700;color:var(--teal);margin-top:2px}
-.founder blockquote{font-size:15px;color:var(--ink-soft);margin-top:8px;font-style:italic;max-width:680px}
-
-/* ── HERITAGE DARK CHARCOAL FOOTER ── */
-footer{background:#1C1C1C;color:#E5E2DC;padding:58px 6vw 28px}
-.fgrid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px}
-.fbrand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.fbrand img{height:28px;filter:brightness(1.55)}
-.fbrand b{letter-spacing:.08em;font-size:15px;color:#fff}
-footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#B9CDD1;margin-bottom:14px}
-footer ul{list-style:none;display:grid;gap:8px;font-size:13.5px;color:#CBC7C0}
-footer ul a:hover{color:#fff}
-.fcta{display:inline-block;margin-top:16px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-.fbot{max-width:1200px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#9CA3AF}
-
-/* Modal */
-.modal{position:fixed;inset:0;background:rgba(15,18,20,.72);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
-.modal.open{display:flex}
-.mbox{background:var(--white);border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:90vh;overflow-y:auto}
-.mbox h3{font-size:20px;color:var(--ink)}
-.mbox p{font-size:14px;color:var(--ink-soft);margin-top:8px}
-.mbtns{display:grid;gap:10px;margin-top:18px}
-.mbtn{display:block;padding:13px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;text-align:center}
-.mbtn.alt{background:var(--stone);color:var(--ink);border:1px solid var(--warm-line)}
-.mclose{margin-top:12px;width:100%;border:0;background:none;color:#64748B;font-size:13px;font-weight:700;cursor:pointer}
-
-/* Back to top */
-#totop{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:8px;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.22)}
-#totop.show{opacity:1;pointer-events:auto}
-
-/* ── V2 SHARED SECTION HEADING (warm stone / white bands) ── */
-.band-head{text-align:center;max-width:780px;margin:0 auto 44px}
-.band-head h2{font-size:clamp(26px,3.3vw,40px);font-weight:800;color:var(--ink);margin-top:12px;line-height:1.22;letter-spacing:-.015em}
-.band-head p{font-size:15.5px;color:var(--ink-soft);margin-top:14px;line-height:1.7}
-
-/* ── BROCHURE GUIDE (white band · 3 school cards) ── */
-.guide{background:var(--white);padding:84px 6vw;border-top:1px solid var(--warm-line)}
-.guide-in{max-width:1280px;margin:0 auto}
-.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.gcard{background:var(--stone);border:1px solid var(--warm-line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 36px rgba(28,28,28,.07)}
-.gcard.bethel{--gc:var(--navy)}
-.gcard.kims{--gc:var(--kims)}
-.gcard.low{--gc:var(--low)}
-.gcard-top{padding:24px 24px 20px;color:#fff}
-.gcard-top.bethel{background:var(--navy)}
-.gcard-top.kims{background:var(--kims)}
-.gcard-top.low{background:var(--low)}
-.gcard-est{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 11px;color:#fff}
-.gcard-top h3{font-size:21px;font-weight:800;line-height:1.2;margin-top:12px}
-.gcard-top p{font-size:12.5px;color:rgba(255,255,255,.88);margin-top:5px}
-.gcard-body{padding:20px 24px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
-.gblock h4{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gc,var(--teal));margin-bottom:5px}
-.gblock p{font-size:13px;color:var(--ink);line-height:1.6}
-.gblock p.soft{color:var(--ink-soft)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--white);border:1px solid var(--warm-line);color:var(--ink);line-height:1.4}
-.gmotto{margin-top:auto;padding-top:14px;border-top:1px solid var(--warm-line);font-size:12px;font-weight:700;font-style:italic;color:var(--ink-soft);line-height:1.5}
-.guide-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.gmini{background:var(--stone);border:1px solid var(--warm-line);border-radius:16px;padding:18px 20px}
-.gmini h4{font-size:13.5px;font-weight:800;color:var(--ink)}
-.gmini p{font-size:12.5px;color:var(--ink-soft);margin-top:5px;line-height:1.6}
-.journey{margin-top:22px;background:var(--ink);color:#E5E2DC;border-radius:var(--radius);padding:26px 28px}
-.journey h4{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#B9CDD1;margin-bottom:14px}
-.j-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.j-item b{display:block;font-size:21px;font-weight:800;color:#fff;line-height:1.1}
-.j-item span{display:block;font-size:12px;color:#CBC7C0;margin-top:4px;line-height:1.5}
-.j-vis{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#F6E3B4;font-weight:700}
-
-/* ── WHY AMC — 8 VALUE CARDS (warm stone band) ── */
-.why{background:var(--stone);padding:84px 6vw}
-.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1280px;margin:0 auto}
-.why-card{background:var(--white);border:1px solid var(--warm-line);border-radius:18px;padding:24px 22px;position:relative;box-shadow:0 10px 28px rgba(28,28,28,.05);display:flex;flex-direction:column}
-.why-card .wnum{position:absolute;top:20px;right:20px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--teal)}
-.why-card .wico{width:38px;height:38px;border-radius:11px;background:#E6EDEA;color:var(--kims);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px}
-.why-card h3{font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.01em;padding-right:24px}
-.why-card p{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.62}
-.why-card .wsub{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--teal);background:#EAF1F2;border-radius:999px;padding:4px 10px;align-self:flex-start}
-.why-card .wexc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--warm-line);font-size:11px;color:#6B7280;line-height:1.55}
-
-/* ── JOBS / CAREERS (white band) ── */
-.jobs{background:var(--white);padding:84px 6vw;border-top:1px solid var(--warm-line)}
-.jobs-in{max-width:1280px;margin:0 auto}
-.jobs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.job-card{background:var(--white);border:1px solid var(--warm-line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(28,28,28,.05)}
-.job-card .jtag{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.job-card h3{font-size:19px;font-weight:800;margin-top:8px;line-height:1.22}
-.job-card p{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.62;flex:1}
-.job-apply{display:flex;align-items:center;justify-content:center;margin-top:16px;padding:11px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
-.job-apply:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
-.jobs-foot{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:20px}
-.jdocs{background:var(--stone);border:1px solid var(--warm-line);border-radius:18px;padding:22px 24px}
-.jdocs h3{font-size:15px;font-weight:800}
-.jdocs ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:12px}
-.jdocs li{font-size:13px;color:var(--ink-soft);padding-left:20px;position:relative;line-height:1.5}
-.jdocs li::before{content:'✓';position:absolute;left:0;top:0;color:var(--kims);font-weight:800;font-size:12px}
-.jlinks{background:var(--stone);border:1px solid var(--warm-line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.jlinks a{display:block;text-align:center;padding:12px 16px;border-radius:12px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-.jlinks a.primary{background:var(--ink);color:#fff}
-.jlinks a.alt{background:var(--white);color:var(--ink);border:1px solid var(--warm-line)}
-.jnote{font-size:11.5px;color:#6B7280;margin-top:4px;text-align:center;line-height:1.5}
-section[id],footer[id]{scroll-margin-top:108px}
-
-@media(max-width:1160px){
-  .nav-links{display:none} .mob-ctrls{display:inline-flex}
-}
-@media(max-width:920px){
-  .nav-links{display:none} .mob-ctrls{display:inline-flex}
-  .util-bar{justify-content:center;font-size:10.5px;padding:6px 10px;gap:4px 12px}
-  .util-links{gap:10px;justify-content:center}
-  .brand-fish{height:26px} .brand-txt b{font-size:13px} .brand-txt span{font-size:8px}
-  .slide-inner{padding:150px 7vw 90px}
-  .arrow{display:none}
-  .counters{grid-template-columns:1fr;gap:28px} .cnt-col+.cnt-col{border-left:0;border-top:1px solid var(--warm-line);padding-top:24px}
-  .split,.split.flip{grid-template-columns:1fr;gap:24px;margin-bottom:54px} .split.flip .s-media{order:0}
-  .founder{grid-template-columns:1fr;text-align:center;justify-items:center}
-  .fgrid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:920px){section[id],footer[id]{scroll-margin-top:168px}}
-@media(max-width:1080px){
-  .why-grid,.jobs-grid{grid-template-columns:repeat(2,1fr)}
-  .guide-grid{grid-template-columns:1fr}
-  .guide-extra{grid-template-columns:1fr}
-  .j-list{grid-template-columns:repeat(2,1fr)}
-  .jobs-foot{grid-template-columns:1fr}
-}
-@media(max-width:640px){
-  .why-grid,.jobs-grid{grid-template-columns:1fr}
-  .j-list{grid-template-columns:1fr}
-  .jdocs ul{grid-template-columns:1fr}
-  .why,.guide,.jobs{padding:64px 6vw}
-  .band-head{margin-bottom:30px}
-  .journey{padding:22px 20px}
-}
-@media(prefers-reduced-motion:reduce){
-  .slide img,.dot-btn.active i,.rev,.util-live .dot{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
-}
-
-/* ── V3: top-bar short labels + link tags ── */
-.util-links .lbl-m{display:none}
-.tag-link{transition:border-color .2s,color .2s}
-.tag-link:hover{border-color:var(--teal);color:var(--teal)}
-.map-link{border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px}
-.map-link:hover{color:#fff;border-color:#fff}
-
-/* ── V3: ADMISSIONS — 7-STEP STRIP + ZERO CASH (white band) ── */
-.admissions{background:var(--white);padding:84px 6vw;border-top:1px solid var(--warm-line)}
-.adm-in{max-width:1280px;margin:0 auto}
-.adm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.adm-step{background:var(--stone);border:1px solid var(--warm-line);border-radius:18px;padding:20px 20px 18px;display:flex;gap:13px;align-items:flex-start}
-.adm-num{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
-.adm-step h3{font-size:15px;font-weight:800;line-height:1.3;color:var(--ink)}
-.adm-step p{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.55}
-.adm-fee{margin-top:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FBF3E3;border:1.5px dashed var(--gold);border-radius:16px;padding:16px 22px}
-.adm-fee h4{font-size:14.5px;font-weight:800;color:var(--ink)}
-.adm-fee p{font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.55;max-width:760px}
-.adm-fee .btn-h{background:var(--ink);color:#fff;border-color:var(--ink);white-space:nowrap}
-.zc{margin-top:20px;background:#142129;color:#F3EFE6;border-radius:22px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;border-left:5px solid var(--gold)}
-.zc-ico{width:44px;height:44px;border-radius:12px;background:rgba(201,150,58,.18);display:flex;align-items:center;justify-content:center;font-size:22px}
-.zc h3{font-size:clamp(18px,2vw,24px);font-weight:800;letter-spacing:-.01em;color:#fff}
-.zc p{font-size:13.5px;color:#D6DEE3;margin-top:4px;line-height:1.6}
-.zc .zc-ach{margin-top:8px;font-size:13px;font-weight:700;color:#E8C67C;font-style:italic}
-html[lang="ach"] .zc-ach{display:none}
-
-/* ── V3: 2027 SCHOOL CALENDAR (stone band) ── */
-.calendar{background:var(--stone);padding:84px 6vw;border-top:1px solid var(--warm-line)}
-.cal-in{max-width:1280px;margin:0 auto}
-.cal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cal-card{background:var(--white);border:1px solid var(--warm-line);border-radius:18px;padding:22px 20px;box-shadow:0 10px 28px rgba(28,28,28,.05)}
-.cal-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--kims);border-radius:999px;padding:4px 12px}
-.cal-card.gold .cal-badge{background:var(--gold)}
-.cal-card h3{font-size:17px;font-weight:800;margin-top:12px;line-height:1.25}
-.cal-card p{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.55}
-.cal-terms{margin-top:20px;background:var(--white);border:1px solid var(--warm-line);border-radius:18px;padding:22px 24px}
-.cal-terms h4{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
-.cal-terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.cal-term{font-size:13px;font-weight:700;color:var(--ink);background:var(--stone);border-radius:12px;padding:10px 14px}
-.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
-.cal-note{font-size:12px;color:#6B7280;line-height:1.5;max-width:620px}
-.cal-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.cal-btn:hover{background:var(--teal);color:#fff}
-
-/* ── V3: SAFEGUARDING PLEDGE (inside #jobs) ── */
-.safeguard{display:flex;gap:14px;align-items:flex-start;margin-top:20px;background:#F4F8F4;border:1px solid #CFE3D2;border-left:5px solid var(--kims);border-radius:16px;padding:18px 22px}
-.safeguard .sg-ico{font-size:20px;line-height:1.25}
-.safeguard h3{font-size:14.5px;font-weight:800;color:var(--ink)}
-.safeguard p{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.6}
-
-@media(max-width:1080px){
-  .adm-grid,.cal-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:640px){
-  /* compact 2-row top bar on phones: row 1 = status line, row 2 = 5 short links, never wraps */
-  .util-bar{flex-direction:column;justify-content:center;gap:2px;padding:5px 8px;font-size:10.5px}
-  .util-live{font-size:10.5px;gap:5px}
-  .util-links{gap:12px;justify-content:center;width:100%}
-  .util-links .lbl-d{display:none}
-  .util-links .lbl-m{display:inline}
-  .util-links a{font-size:10.5px}
-  .main-nav{padding:9px 4vw;gap:8px}
-  .brand{gap:8px;min-width:0}
-  .brand-fish{height:24px}
-  .brand-txt b{font-size:12px;letter-spacing:.03em;white-space:nowrap}
-  .brand-txt span{font-size:7px;letter-spacing:.05em;white-space:nowrap}
-  .mob-ctrls{gap:4px;flex-shrink:0}
-  .mob-ctrls button{padding:4px 7px;font-size:10.5px}
-  .slide-inner{padding:118px 7vw 84px}
-  section[id],footer[id]{scroll-margin-top:104px}
-  .admissions,.calendar{padding:64px 6vw}
-  .adm-grid,.cal-grid,.cal-terms-grid{grid-template-columns:1fr}
-  .zc{grid-template-columns:1fr;padding:22px 20px;gap:8px}
-  .zc-ico{width:38px;height:38px;font-size:19px}
-  .adm-step{padding:16px 16px 14px}
-  .adm-fee{padding:16px 18px}
-  .cal-terms{padding:20px 18px}
-}
-@media(max-width:400px){
-  .brand{gap:6px}
-  .brand-fish{height:22px}
-  .brand-txt{min-width:0;overflow:hidden}
-  .brand-txt b{font-size:10px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
-  .brand-txt span{font-size:6px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis}
-  .main-nav{gap:6px}
-  .mob-ctrls{gap:3px}
-  .mob-ctrls button{padding:4px 5px;font-size:10px}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -396,10 +49,10 @@ html[lang="ach"] .zc-ach{display:none}
     </a>
     <div class="nav-links">
       <a href="#mission" data-i18n="n_wel">Welcome</a>
-      <a href="#why" data-i18n="n_why">Why AMC</a>
       <a href="#schools" data-i18n="n_sch">Schools</a>
-      <a href="#hospital" data-i18n="n_hos">LOW Hospital</a>
-      <a href="#campus" data-i18n="n_cam">Campus Life</a>
+      <a href="#why" data-i18n="n_why">Why AMC</a>
+      <a href="#admissions" data-i18n="n_adm">Admissions</a>
+      <a href="hospital.html" data-i18n="n_hos">LOW Hospital</a>
       <a href="#jobs" data-i18n="n_jobs">Jobs</a>
       <a href="#footer" data-i18n="n_con">Community</a>
       <div class="lang-seg">
@@ -465,7 +118,7 @@ html[lang="ach"] .zc-ach{display:none}
       <p data-i18n="sl4_d">Hands-on science, ICT computers, media class, and compassionate healthcare coming February 2027.</p>
       <div class="slide-actions">
         <a class="btn-h solid" href="#jobs" data-i18n="cta_jobs">Jobs &amp; Careers</a>
-        <a class="btn-h ghost" href="#hospital" data-i18n="cta_hosp">Hospital Updates</a>
+        <a class="btn-h ghost" href="hospital.html" data-i18n="cta_hosp">Hospital Updates</a>
       </div>
     </div>
   </div>
@@ -493,38 +146,55 @@ html[lang="ach"] .zc-ach{display:none}
   </div>
 </section>
 
-<!-- ── ALTERNATING EDITORIAL SECTIONS (Warm Stone #F4F2EF) ── -->
-<section class="editorial" id="schools">
-  <div class="split rev">
-    <div class="s-media"><img src="assets/hero-2.webp" alt="Bethel Secondary students" width="1019" height="347" loading="lazy" decoding="async"></div>
-    <div class="s-txt">
-      <div class="eyebrow" data-i18n="e1_k">Bethel Secondary · Est. 2017</div>
-      <h3 data-i18n="e1_t">A Unique Setting for Growth</h3>
-      <p data-i18n="e1_d">Full S1–S6 boarding campus surrounded by greenery in Kilak, with science &amp; ICT labs, media class, daily devotions, and scholarships for deserving youth.</p>
-      <div class="s-meta"><span class="tag" data-i18n="e1_m1">S1–S6 Boarding</span><span class="tag" data-i18n="e1_m2">Science &amp; ICT</span><span class="tag" data-i18n="e1_m3">No Cash Policy</span></div>
-      <a class="s-link" href="#admissions" data-i18n="e_btn1">Admissions Overview →</a>
+<!-- ── V4: INSTITUTIONS — 4 SCANNABLE CARDS (White band) ── -->
+<section class="schools" id="schools">
+  <div class="schools-in">
+    <div class="band-head rev">
+      <div class="eyebrow" data-i18n="ic_eye">Our Schools &amp; Hospital</div>
+      <h2 data-i18n="ic_t">Three Schools &amp; One Hospital, Each With Its Own Page</h2>
+      <p data-i18n="ic_d">Start here, then open a dedicated page for programmes, facilities, admissions and the school brochure.</p>
     </div>
-  </div>
-
-  <div class="split flip rev" id="campus">
-    <div class="s-media"><img src="assets/kims-primary.webp" alt="Children drawing on chalkboard at KIM'S Primary" width="460" height="209" loading="lazy" decoding="async"></div>
-    <div class="s-txt">
-      <div class="eyebrow" data-i18n="e2_k">KIM’S Primary · Est. 2006</div>
-      <h3 data-i18n="e2_t">Developing Creativity &amp; Strong Roots</h3>
-      <p data-i18n="e2_d">232 day and boarding pupils from K1 nursery through P7 build solid foundations in literacy, numeracy, music, Bible values, and joyful discovery.</p>
-      <div class="s-meta"><span class="tag" data-i18n="e2_m1">K1–P7</span><span class="tag" data-i18n="e2_m2">10% Full-Pay Discount</span><span class="tag" data-i18n="e2_m3">Term 1 · Feb 1</span></div>
-      <a class="s-link" href="#apply" onclick="openModal('apply');return false" data-i18n="e_btn2">Apply for 2027 →</a>
-    </div>
-  </div>
-
-  <div class="split rev" id="hospital">
-    <div class="s-media"><img src="assets/hero-1.webp" alt="AMC campus aerial view serving Amuru community" width="460" height="211" loading="lazy" decoding="async"></div>
-    <div class="s-txt">
-      <div class="eyebrow" data-i18n="e3_k">LOW Hospital · Opening Feb 2027</div>
-      <h3 data-i18n="e3_t">Compassionate Care Right Next Door</h3>
-      <p data-i18n="e3_d">Building completed and preparing to open with transparent posted prices and receipt-only payments. Bethesda medical team visits in January 2027.</p>
-      <div class="s-meta"><span class="tag" data-i18n="e3_m1">Posted Price List</span><span class="tag" data-i18n="e3_m2">Receipt Only</span><a class="tag tag-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2.9198625,32.1490781" data-i18n="e3_m3">W49X+WJW · Kilak</a></div>
-      <a class="s-link" href="#portal" onclick="openModal('portal');return false" data-i18n="e_btn3">Open AMC Portal →</a>
+    <div class="inst-grid">
+      <article class="inst-card bethel rev">
+        <div class="inst-media"><img src="assets/hero-2.webp" alt="Bethel Secondary students" width="1019" height="347" loading="lazy" decoding="async"></div>
+        <div class="inst-body">
+          <span class="inst-est" data-i18n="b1_est">Est. 2017</span>
+          <h3 data-i18n="b1_k">Bethel Secondary School</h3>
+          <p class="inst-sum" data-i18n="ic_b_sum">A unique setting for growth — full S1–S6 boarding in Kilak with science and ICT labs and a media class.</p>
+          <ul class="inst-facts"><li data-i18n="ic_b_f1">S1–S6 Boarding</li><li data-i18n="ic_b_f2">Science &amp; ICT Labs</li><li data-i18n="ic_b_f3">UCE &amp; UACE</li></ul>
+          <a class="inst-link" href="bethel.html"><span data-i18n="ic_view">View Details</span> →</a>
+        </div>
+      </article>
+      <article class="inst-card kims rev">
+        <div class="inst-media"><img src="assets/kims-primary.webp" alt="Children at KIM’S Nursery &amp; Primary School" width="460" height="209" loading="lazy" decoding="async"></div>
+        <div class="inst-body">
+          <span class="inst-est" data-i18n="b2_est">Est. 2006</span>
+          <h3 data-i18n="b2_k">KIM’S Nursery &amp; Primary School</h3>
+          <p class="inst-sum" data-i18n="ic_k_sum">232 day and boarding pupils from nursery K1 through P7 build strong roots in literacy, numeracy and faith.</p>
+          <ul class="inst-facts"><li data-i18n="ic_k_f1">K1–P7 · Day or Boarding</li><li data-i18n="ic_k_f2">232 Pupils</li><li data-i18n="ic_k_f3">Daily Devotions</li></ul>
+          <a class="inst-link" href="kims.html"><span data-i18n="ic_view">View Details</span> →</a>
+        </div>
+      </article>
+      <article class="inst-card lownp rev">
+        <div class="inst-media"><img src="assets/hero-4.webp" alt="AMC classroom learning" width="1019" height="371" loading="lazy" decoding="async"></div>
+        <div class="inst-body">
+          <span class="inst-est" data-i18n="lnp_est">Nursery – Primary</span>
+          <h3 data-i18n="b4_1_t">LOW Nursery &amp; Primary School (LOW-NP)</h3>
+          <p class="inst-sum" data-i18n="ic_l_sum">Nursery and primary classes under one LOW school, built close to home so young children no longer walk several kilometres alone.</p>
+          <ul class="inst-facts"><li data-i18n="ic_l_f1">Nursery – P7</li><li data-i18n="ic_l_f2">Close to Home</li><li data-i18n="ic_l_f3">Brochure coming soon</li></ul>
+          <a class="inst-link" href="low-np.html"><span data-i18n="ic_view">View Details</span> →</a>
+        </div>
+      </article>
+      <article class="inst-card hosp rev">
+        <div class="inst-media"><img src="assets/hero-1.webp" alt="AMC campus aerial view serving Amuru community" width="460" height="211" loading="lazy" decoding="async"></div>
+        <div class="inst-body">
+          <span class="inst-est" data-i18n="b3_est">Opening Feb 2027</span>
+          <h3 data-i18n="b3_k">LOW Hospital</h3>
+          <p class="inst-sum" data-i18n="ic_h_sum">Compassionate care right next door — building completed, most equipment in place, opening planned for February 2027.</p>
+          <ul class="inst-facts"><li data-i18n="ic_h_f1">Posted Price List</li><li data-i18n="ic_h_f2">Receipt Only</li><li data-i18n="ic_h_f3">Bethesda Team · Jan 2027</li></ul>
+          <a class="inst-link" href="hospital.html"><span data-i18n="ic_view">View Details</span> →</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -550,14 +220,21 @@ html[lang="ach"] .zc-ach{display:none}
       <div><h4 data-i18n="adm_fee_h">2027 Official Fee Schedule — Coming Soon via SchoolPay</h4><p data-i18n="adm_fee_d">No unconfirmed figures are published. The all-inclusive 2027 fee schedule will appear here and inside the AMC Portal once confirmed.</p></div>
       <button class="btn-h solid" onclick="openModal('apply')" data-i18n="cta_apply">Apply Now</button>
     </div>
-    <div class="zc rev">
-      <div class="zc-ico" aria-hidden="true">💳</div>
-      <div>
-        <h3 data-i18n="zc_t">Zero Cash · SchoolPay Only</h3>
-        <p data-i18n="zc_d">Do not give cash at school — pay through SchoolPay only, and keep the SMS receipt.</p>
-        <p class="zc-ach" lang="ach">Pe kiye cente i cing i gang kwan — culo tye ki SchoolPay keken.</p>
-      </div>
+  </div>
+</section>
+
+<!-- ── V4: ZERO CASH · BANK / SAFETY NOTICE BAND (Option B, full-bleed amber) ── -->
+<section class="notice-band" id="payment-notice" aria-label="Official payment notice">
+  <div class="band-b-in">
+    <div class="bb-top">
+      <span class="bb-kick" data-i18n="zn_tag">OFFICIAL PAYMENT NOTICE — AMC SCHOOLS</span>
+      <span class="bb-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="square" xmlns="http://www.w3.org/2000/svg"><rect x="2.75" y="7" width="20.5" height="12"/><circle cx="13" cy="13" r="2.5"/><line x1="4.2" y1="4.6" x2="21.8" y2="21.4"/></svg></span>
     </div>
+    <h2 class="bb-head" data-i18n="zc_t"><span>Zero Cash ·</span> <span>SchoolPay Only</span></h2>
+    <div class="bb-rule"></div>
+    <div class="bb-row en-row"><span class="bb-lbl">EN</span><p class="bb-en" data-i18n="zc_d">Do not give cash at school — pay through <u>SchoolPay only</u>, and keep the <u>SMS receipt</u>.</p></div>
+    <div class="bb-rule"></div>
+    <div class="bb-row ach-row"><span class="bb-lbl">ACHOLI</span><p class="bb-ach" lang="ach">Pe kiye cente i cing i gang kwan — culo tye ki SchoolPay keken.</p></div>
   </div>
 </section>
 
@@ -586,85 +263,6 @@ html[lang="ach"] .zc-ach{display:none}
         <span class="cal-note" data-i18n="cal_note">The full 2027 calendar (terms, public holidays, sports and visiting days) is inside the AMC Portal.</span>
         <a class="cal-btn" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec?tab=calendar" data-i18n="cal_btn">Open Full School Calendar →</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── BROCHURE GUIDE — KEY FACTS (White band) ── -->
-<section class="guide" id="guide">
-  <div class="guide-in">
-    <div class="band-head rev">
-      <div class="eyebrow" data-i18n="b_eye">2026 Brochure Highlights</div>
-      <h2 data-i18n="b_t">Three Schools &amp; Hospital at a Glance</h2>
-      <p data-i18n="b_d">Key facts from the 2026 brochures — Bethel Secondary, KIM’S Nursery &amp; Primary and LOW Hospital.</p>
-    </div>
-
-    <div class="guide-grid">
-      <article class="gcard bethel rev">
-        <div class="gcard-top bethel">
-          <span class="gcard-est" data-i18n="b1_est">Est. 2017</span>
-          <h3 data-i18n="b1_k">Bethel Secondary School</h3>
-          <p data-i18n="b1_sub">Boarding · Senior 1 – Senior 6 (S1–S6)</p>
-        </div>
-        <div class="gcard-body">
-          <div class="gblock"><h4 data-i18n="bc_cur_h">Curriculum</h4><p data-i18n="b1_cur">Uganda National Curriculum — O-Level (UCE) &amp; A-Level (UACE)</p></div>
-          <div class="gblock"><h4 data-i18n="bc_core_h">Core Subjects</h4><div class="chips" data-i18n="b1_core"><span>English</span><span>Maths</span><span>Chemistry</span><span>Physics</span><span>History</span><span>Geography</span><span>CRE</span></div></div>
-          <div class="gblock"><h4 data-i18n="bc_elec_h">Electives</h4><div class="chips" data-i18n="b1_elec"><span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span></div></div>
-          <div class="gblock"><h4 data-i18n="bc_life_h">Student Life</h4><p class="soft" data-i18n="b1_life">Clubs: Debate, Scripture Union, Wildlife, Music &amp; Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship</p></div>
-          <div class="gblock"><h4 data-i18n="bc_camp_h">Campus</h4><p class="soft" data-i18n="b1_cam">Science &amp; ICT labs, media class, library, dormitories, clean water, continuous light (generator), 24/7 security, school bus, church</p></div>
-          <div class="gblock"><h4 data-i18n="bc_adm_h">Admission</h4><p class="soft" data-i18n="b1_adm">After PLE · register in January (S1 &amp; S5 also February) · bring PLE or UCE results</p></div>
-          <div class="gmotto" data-i18n="b1_motto">“Be The LOVE — Give Glory To God, Make All People Happy”</div>
-        </div>
-      </article>
-
-      <article class="gcard kims rev">
-        <div class="gcard-top kims">
-          <span class="gcard-est" data-i18n="b2_est">Est. 2006</span>
-          <h3 data-i18n="b2_k">KIM’S Nursery &amp; Primary School</h3>
-          <p data-i18n="b2_sub">Nursery – Primary 7 · Day or Boarding</p>
-        </div>
-        <div class="gcard-body">
-          <div class="gblock"><h4 data-i18n="b2_nur_h">Nursery (K1–K3)</h4><p class="soft" data-i18n="b2_nur">Reading, writing, numbers, music and Bible stories</p></div>
-          <div class="gblock"><h4 data-i18n="b2_pri_h">Primary (P1–P7)</h4><div class="chips" data-i18n="b2_pri"><span>English</span><span>Maths</span><span>Science</span><span>Social Studies</span><span>Religious Education</span><span>Local Language</span><span>Basic ICT</span></div></div>
-          <div class="gblock"><h4 data-i18n="b2_sp_h">Special Programmes</h4><p class="soft" data-i18n="b2_sp">Daily devotions &amp; Bible study · Life skills &amp; hygiene education · Music, dance &amp; drama · Evening studies (boarding only)</p></div>
-          <div class="gblock"><h4 data-i18n="bc_life_h">Student Life</h4><p class="soft" data-i18n="b2_life">Music &amp; Drama, Art, Scripture Union · Football, Athletics · Class Prefect</p></div>
-          <div class="gblock"><h4 data-i18n="bc_camp_h">Campus</h4><p class="soft" data-i18n="b2_cam">Spacious classrooms, library, dormitories, clean water, continuous light (generator), 24/7 security, football field, school bus, church · LOW Hospital nearby (planned 2027)</p></div>
-          <div class="gblock"><h4 data-i18n="bc_adm_h">Admission</h4><p class="soft" data-i18n="b2_adm">Register before Term 1 opens · bring the child’s last school report · scholarships for top students and families needing fee help</p></div>
-          <div class="gmotto" data-i18n="b2_motto">“KIM’s LOVE — Give Glory To God, Make All People Happy”</div>
-        </div>
-      </article>
-
-      <article class="gcard low rev">
-        <div class="gcard-top low">
-          <span class="gcard-est" data-i18n="b3_est">Opening Feb 2027</span>
-          <h3 data-i18n="b3_k">LOW Hospital</h3>
-          <p data-i18n="b3_sub">Planned Opening · February 2027</p>
-        </div>
-        <div class="gcard-body">
-          <div class="gblock"><h4 data-i18n="bc_status_h">Status</h4><p class="soft" data-i18n="b3_status">Building completed and most equipment in place. A medical team from Bethesda, a Korean-run hospital about 8 hours away, visits in late January 2027.</p></div>
-          <div class="gblock"><h4 data-i18n="bc_cost_h">Cost</h4><p class="soft" data-i18n="b3_cost">Posted price list before treatment · No cash — pay the hospital account and receive a receipt.</p></div>
-          <div class="gblock"><h4 data-i18n="bc_until_h">Until We Open</h4><p class="soft" data-i18n="b3_until">Until we open, please go to your nearest working health centre or hospital.</p></div>
-          <div class="gblock"><h4 data-i18n="bc_why_h">Why Here</h4><p class="soft" data-i18n="b3_why">Malaria and typhoid are common here, and care is far away.</p></div>
-          <div class="gmotto" data-i18n="b3_motto">“Give Glory To God, Make All People Happy”</div>
-        </div>
-      </article>
-    </div>
-
-    <div class="guide-extra">
-      <div class="gmini rev"><h4 data-i18n="b4_1_t">LOW Nursery &amp; Primary School (LOW-NP)</h4><p data-i18n="b4_1_d">Nursery and primary classes under one LOW school (LOW-NP) — built close to home because small children were walking several kilometres to school alone.</p></div>
-      <div class="gmini rev"><h4 data-i18n="b4_2_t">LOW Vocational Programme</h4><p data-i18n="b4_2_d">Practical skills programme — running now: sewing and media. Being pursued: carpentry and car repair.</p></div>
-      <div class="gmini rev"><h4 data-i18n="b4_3_t">Church &amp; Wells</h4><p data-i18n="b4_3_d">Worship, church building and well digging go hand in hand with the schools and the hospital.</p></div>
-    </div>
-
-    <div class="journey rev">
-      <h4 data-i18n="b5_k">Our Journey</h4>
-      <div class="j-list">
-        <div class="j-item"><b>2005</b><span data-i18n="b5_1">Dingidi Jesus Village — begun by the late Pastor Jongsung Kim and Sungkook Han</span></div>
-        <div class="j-item"><b>2006</b><span data-i18n="b5_2">KIM’S Nursery &amp; Primary School</span></div>
-        <div class="j-item"><b>2017</b><span data-i18n="b5_3">Bethel Secondary School</span></div>
-        <div class="j-item"><b>2027</b><span data-i18n="b5_4">LOW Hospital — planned opening February</span></div>
-      </div>
-      <div class="j-vis" data-i18n="b5_vision">Our vision: to send out 100 African missionaries</div>
     </div>
   </div>
 </section>
@@ -740,7 +338,7 @@ html[lang="ach"] .zc-ach{display:none}
       </div>
     </div>
     <div class="safeguard rev">
-      <span class="sg-ico" aria-hidden="true">🛡</span>
+      <svg class="sg-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1E6A56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg>
       <div>
         <h3 data-i18n="sg_t">Safeguarding &amp; Child Protection</h3>
         <p data-i18n="sg_d">Every AMC school is a safe place for children: zero corporal punishment, reference and police checks for every hire, and full DPPA Cap. 97 protection.</p>
@@ -762,6 +360,45 @@ html[lang="ach"] .zc-ach{display:none}
   </section>
 </div>
 
+<!-- ── V4: VISIT & DIRECTIONS (Google Maps card) ── -->
+<section class="visit" id="visit">
+  <div class="visit-in rev">
+    <div class="visit-map">
+      <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AMC campus on Nimule–Gulu Road, Kilak, Amuru District">
+        <rect width="520" height="360" rx="14" fill="#EFEBE4"/>
+        <path d="M0 262 C96 244 156 286 246 268 C336 250 420 292 520 266 L520 360 L0 360 Z" fill="#E5E0D5"/>
+        <text x="30" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#B7B0A3">AMURU DISTRICT</text>
+        <text x="30" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="31" font-weight="800" letter-spacing="9" fill="#D6D0C4">KILAK</text>
+        <path d="M-24 306 C110 258 206 216 300 154 C382 100 452 72 548 40" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+        <path d="M-24 306 C110 258 206 216 300 154 C382 100 452 72 548 40" fill="none" stroke="#C9963A" stroke-width="2" stroke-dasharray="10 10" opacity=".85"/>
+        <text x="58" y="284" transform="rotate(-24 58 284)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#6B7280">NIMULE–GULU RD</text>
+        <g transform="translate(268,150)">
+          <ellipse cx="0" cy="16" rx="15" ry="5" fill="#1C1C1C" opacity=".14"/>
+          <path d="M0 24 C-3 17 -17 4 -17 -9 A17 17 0 1 1 17 -9 C17 4 3 17 0 24 Z" fill="#8C342E"/>
+          <circle cx="0" cy="-9" r="5.5" fill="#FFFFFF"/>
+        </g>
+        <g transform="translate(292,116)">
+          <rect x="0" y="0" width="178" height="30" rx="6" fill="#1C1C1C"/>
+          <text x="14" y="20" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">AMC Campus · W49X+WJW</text>
+        </g>
+        <g transform="translate(478,44)">
+          <circle r="17" fill="#FFFFFF" stroke="#DDD8D0"/>
+          <path d="M0 -9 L5 5 L0 2 L-5 5 Z" fill="#1C1C1C"/>
+          <text x="0" y="-22" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" font-weight="800" fill="#4B5563">N</text>
+        </g>
+      </svg>
+    </div>
+    <div class="visit-body">
+      <div class="eyebrow" data-i18n="vm_eye">Visit &amp; Directions</div>
+      <h2 data-i18n="vm_t">Find Us in Kilak, Amuru District</h2>
+      <p class="visit-addr" data-i18n="vm_addr">Nimule–Gulu Rd, Kilak · Amuru District, Northern Uganda</p>
+      <p class="visit-plus" data-i18n="vm_plus">W49X+WJW · Kilak</p>
+      <p class="visit-note" data-i18n="vm_note">Open the pin in Google Maps for turn-by-turn directions from Gulu or Nimule.</p>
+      <a class="visit-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2.9198625,32.1490781"><span data-i18n="vm_btn">Open in Google Maps ↗</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ── HERITAGE DARK FOOTER ── -->
 <footer id="footer">
   <div class="fgrid">
@@ -773,9 +410,10 @@ html[lang="ach"] .zc-ach{display:none}
     <div>
       <h4 data-i18n="ft_h1">Schools</h4>
       <ul>
-        <li><a href="#schools">Bethel Secondary (2017)</a></li>
-        <li><a href="#campus">KIM’S Primary (2006)</a></li>
-        <li><a href="#hospital">LOW Hospital (Feb 2027)</a></li>
+        <li><a href="bethel.html">Bethel Secondary (2017)</a></li>
+        <li><a href="kims.html">KIM’S Primary (2006)</a></li>
+        <li><a href="low-np.html">LOW Nursery &amp; Primary (LOW-NP)</a></li>
+        <li><a href="hospital.html">LOW Hospital (Feb 2027)</a></li>
       </ul>
     </div>
     <div>
@@ -790,6 +428,7 @@ html[lang="ach"] .zc-ach{display:none}
       <h4 data-i18n="ft_h3">Visit &amp; Contact</h4>
       <ul>
         <li><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2.9198625,32.1490781" data-i18n="ft_map">Nimule–Gulu Rd, Kilak · Google Maps ↗</a></li>
+        <li><a href="#visit" data-i18n="vm_eye">Visit &amp; Directions</a></li>
         <li>Amuru District, Uganda</li>
         <li>Contact via AMC Portal (WhatsApp coming soon)</li>
       </ul>
