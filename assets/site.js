@@ -1,0 +1,305 @@
+const APP_URL = "https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec";
+let CUR = 0, TIMER = null, LANG = 'en';
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot-btn');
+function goSlide(idx){
+  CUR = (idx + slides.length) % slides.length;
+  slides.forEach((s,i)=>s.classList.toggle('active', i===CUR));
+  dots.forEach((d,i)=>{
+    d.classList.remove('active');
+    void d.offsetWidth; // restart progress bar animation!
+    if (i===CUR) d.classList.add('active');
+  });
+  resetTimer();
+}
+function stepSlide(d){ goSlide(CUR + d); }
+function resetTimer(){
+  if (TIMER) clearInterval(TIMER);
+  TIMER = setInterval(()=>goSlide(CUR+1), 6000);
+}
+const heroEl = document.getElementById('hero');
+heroEl.addEventListener('mouseenter', ()=>{ if(TIMER) clearInterval(TIMER); });
+heroEl.addEventListener('mouseleave', resetTimer);
+// Mobile touch swipe
+let tx = 0;
+heroEl.addEventListener('touchstart', e=>{ tx = e.changedTouches[0].screenX; }, {passive:true});
+heroEl.addEventListener('touchend', e=>{ const dx = e.changedTouches[0].screenX - tx; if (Math.abs(dx)>45) stepSlide(dx<0?1:-1); }, {passive:true});
+resetTimer();
+
+// Sticky header + Back to top
+window.addEventListener('scroll', ()=>{
+  const sc = window.scrollY;
+  document.getElementById('hdr').classList.toggle('scrolled', sc > 48);
+  document.getElementById('totop').classList.toggle('show', sc > 520);
+}, {passive:true});
+
+// Reveal + count-up
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.cnt').forEach(el=>{
+      if (el.dataset.done) return; el.dataset.done='1';
+      const to = parseInt(el.dataset.to,10), st = el.dataset.plain?2005:0, t0 = performance.now();
+      (function tick(t){
+        const p = Math.min(1,(t-t0)/1150), ez = 1-Math.pow(1-p,3);
+        el.textContent = Math.round(st+(to-st)*ez);
+        if (p<1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Full EN / KO / ACH dictionary
+const I18N = {
+  en: {
+    u_live:'<i class="dot"></i> Term 1 Opens Feb 1, 2027 · Now Enrolling',
+    u_apply:'Student Application', u_cal:'2027 Calendar', u_jobs:'Jobs & Careers', u_contact:'Contact', u_portal:'Staff / Parent Portal',
+    n_wel:'Welcome', n_why:'Why AMC', n_sch:'Schools', n_hos:'LOW Hospital', n_cam:'Campus Life', n_jobs:'Jobs', n_con:'Community',
+    sl1_k:'Kilak, Northern Uganda · Est. 2005', sl1_t:'Be A<br>Disciple', sl1_d:'Serving Amuru District through Christ-centered education, LOW Hospital, churches, and clean water wells.',
+    sl2_k:'Bethel Secondary School · Est. 2017', sl2_t:'Be A<br>Leader', sl2_d:'S1–S6 full boarding equipping young men and women for academic excellence and lifelong character.',
+    sl3_k:'KIM’S Nursery & Primary · Est. 2006', sl3_t:'Be A<br>Discoverer', sl3_d:'K1–P7 day and boarding nurturing 232 children in a joyful, faith-filled learning family.',
+    sl4_k:'Labs, Media & LOW Hospital 2027', sl4_t:'Be A<br>Builder', sl4_d:'Hands-on science, ICT computers, media class, and compassionate healthcare coming February 2027.',
+    cta_apply:'Apply Now', cta_portal:'Open Portal', cta_more:'Learn More', cta_jobs:'Jobs & Careers', cta_hosp:'Hospital Updates',
+    m_eye:'Our Mission', m_t:'Providing Quality Christ-Centered Education In A Nurturing Community',
+    m_d:'Give glory to God, make people happy. From nursery through secondary boarding to LOW Hospital and clean water — raising 100 local leaders to transform Northern Uganda.',
+    c1:'Students Enrolled', c1d:'KIM’S 232 · Bethel ~150', c2:'Years of Service', c2d:'Serving Amuru since 2005', c3:'LOW Hospital', c3d:'Planned opening Feb 2027',
+    e1_k:'Bethel Secondary · Est. 2017', e1_t:'A Unique Setting for Growth', e1_d:'Full S1–S6 boarding campus surrounded by greenery in Kilak, with science & ICT labs, media class, daily devotions, and scholarships for deserving youth.', e1_m1:'S1–S6 Boarding', e1_m2:'Science & ICT', e1_m3:'No Cash Policy', e_btn1:'Admissions Overview →',
+    e2_k:'KIM’S Primary · Est. 2006', e2_t:'Developing Creativity & Strong Roots', e2_d:'232 day and boarding pupils from K1 nursery through P7 build solid foundations in literacy, numeracy, music, Bible values, and joyful discovery.', e2_m1:'K1–P7', e2_m2:'10% Full-Pay Discount', e2_m3:'Term 1 · Feb 1', e_btn2:'Apply for 2027 →',
+    e3_k:'LOW Hospital · Opening Feb 2027', e3_t:'Compassionate Care Right Next Door', e3_d:'Building completed and preparing to open with transparent posted prices and receipt-only payments. Bethesda medical team visits in January 2027.', e3_m1:'Posted Price List', e3_m2:'Receipt Only', e3_m3:'W49X+WJW · Kilak', e_btn3:'Open AMC Portal →',
+    f_name:'Sungkook Han', f_role:'Director & Founder of Africa Mission Crusade · Since 2005',
+    f_q:'“We began by sharing the gospel with local people. Now we are training them to share it themselves — through schools, healthcare, clean water and churches across Amuru District.”',
+    ft_bio:'Christ-centered education, healthcare, clean water, and churches in Kilak, Amuru District, Northern Uganda.',
+    ft_h1:'Schools', ft_h2:'Admissions', ft_h3:'Visit & Contact', ft_cash:'No cash received at any office · Bank / Mobile Money with receipt only',
+    ma_t:'Official Applications', ma_p:'All applications go directly into the AMC Portal — no cash, no middlemen.', ma_1:'Student Admission (Term 1 · Feb 2027) →', ma_2:'Head Teacher →',
+    mp_t:'AMC Staff & Parent Portal', mp_p:'Open the secure AMC app for attendance, fees, notices, and hospital records.', mp_1:'Open AMC Portal →', mp_2:'Parent & Student View →', m_close:'Close',
+    w_eye:'Why AMC', w_t:'Eight Reasons Families Choose AMC',
+    w_d:'The heart of a private Christian academy, with transparent cashless operations and child-centred growth records.',
+    w1_t:'Private Christian Academy', w1_d:'Faith, Excellence, Integrity, Discipline, Service, Leadership — with daily devotions, weekly chapel and Bible study. Every family is welcome.',
+    w2_t:'On-Campus Electricity & Library', w2_d:'Reliable clean water, continuous light (with generator) and a fully stocked library support evening study and guided prep.',
+    w3_t:'LOW Hospital (Feb 2027 Target)', w3_d:'The on-campus hospital building is completed with most equipment in place, planned to open February 2027 — posted prices and receipt-only payment.',
+    w4_t:'Original NCDC-Aligned AI Workbooks', w4_d:'Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 100% original content, reviewed by our teachers.',
+    w5_t:'Zero Cash · All-Inclusive SchoolPay', w5_d:'A single SchoolPay payment — no extra cash sales at school.', w5_s:'2027 fee schedule coming soon',
+    w5_x:'Includes basic on-campus outpatient care, essential medicines, basic tests and malaria treatment; surgery, long hospital stays and external high-cost referrals are separate after guardian consent.',
+    w6_t:'Monthly Student & Parent Growth Reports', w6_d:'A private monthly report: attendance, progress, character growth and the current SchoolPay balance.',
+    w7_t:'No Holiday Coaching (MoES Compliant)', w7_d:'Guided Prep & AI Revision stay inside term time; holidays are for home review packs — following the Ministry of Education and Sports directive.',
+    w8_t:'MoES MES/ADM/078 Transparent Fee Policy', w8_d:'MoES directive of 13 Oct 2026: every registered candidate sits UNEB exams; unpaid balances go through the Head Teacher’s official report and are cleared on full payment, with no extra fines.',
+    b_eye:'2026 Brochure Highlights', b_t:'Three Schools & Hospital at a Glance',
+    b_d:'Key facts from the 2026 brochures — Bethel Secondary, KIM’S Nursery & Primary and LOW Hospital.',
+    b1_est:'Est. 2017', b1_k:'Bethel Secondary School', b1_sub:'Boarding · Senior 1 – Senior 6 (S1–S6)',
+    b1_cur:'Uganda National Curriculum — O-Level (UCE) & A-Level (UACE)',
+    b1_core:'<span>English</span><span>Maths</span><span>Chemistry</span><span>Physics</span><span>History</span><span>Geography</span><span>CRE</span>',
+    b1_elec:'<span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span>',
+    b1_life:'Clubs: Debate, Scripture Union, Wildlife, Music & Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship',
+    b1_cam:'Science & ICT labs, media class, library, dormitories, clean water, continuous light (generator), 24/7 security, school bus, church',
+    b1_adm:'After PLE · register in January (S1 & S5 also February) · bring PLE or UCE results',
+    b1_motto:'“Be The LOVE — Give Glory To God, Make All People Happy”',
+    b2_est:'Est. 2006', b2_k:'KIM’S Nursery & Primary School', b2_sub:'Nursery – Primary 7 · Day or Boarding',
+    b2_nur_h:'Nursery (K1–K3)', b2_nur:'Reading, writing, numbers, music and Bible stories',
+    b2_pri_h:'Primary (P1–P7)',
+    b2_pri:'<span>English</span><span>Maths</span><span>Science</span><span>Social Studies</span><span>Religious Education</span><span>Local Language</span><span>Basic ICT</span>',
+    b2_sp_h:'Special Programmes', b2_sp:'Daily devotions & Bible study · Life skills & hygiene education · Music, dance & drama · Evening studies (boarding only)',
+    b2_life:'Music & Drama, Art, Scripture Union · Football, Athletics · Class Prefect',
+    b2_cam:'Spacious classrooms, library, dormitories, clean water, continuous light (generator), 24/7 security, football field, school bus, church · LOW Hospital nearby (planned 2027)',
+    b2_adm:'Register before Term 1 opens · bring the child’s last school report · scholarships for top students and families needing fee help',
+    b2_motto:'“KIM’s LOVE — Give Glory To God, Make All People Happy”',
+    b3_est:'Opening Feb 2027', b3_k:'LOW Hospital', b3_sub:'Planned Opening · February 2027',
+    b3_status:'Building completed and most equipment in place. A medical team from Bethesda, a Korean-run hospital about 8 hours away, visits in late January 2027.',
+    b3_cost:'Posted price list before treatment · No cash — pay the hospital account and receive a receipt.',
+    b3_until:'Until we open, please go to your nearest working health centre or hospital.',
+    b3_why:'Malaria and typhoid are common here, and care is far away.',
+    b3_motto:'“Give Glory To God, Make All People Happy”',
+    bc_cur_h:'Curriculum', bc_core_h:'Core Subjects', bc_elec_h:'Electives', bc_life_h:'Student Life', bc_camp_h:'Campus', bc_status_h:'Status', bc_cost_h:'Cost', bc_until_h:'Until We Open', bc_why_h:'Why Here', bc_adm_h:'Admission',
+    b4_1_t:"LOW Nursery &amp; Primary School (LOW-NP)", b4_1_d:"Nursery and primary classes under one LOW school (LOW-NP) — built close to home because small children were walking several kilometres to school alone.",
+    b4_2_t:"LOW Vocational Programme", b4_2_d:"Practical skills programme — running now: sewing and media. Being pursued: carpentry and car repair.",
+    b4_3_t:'Church & Wells', b4_3_d:'Worship, church building and well digging go hand in hand with the schools and the hospital.',
+    b5_k:'Our Journey', b5_1:'Dingidi Jesus Village — begun by the late Pastor Jongsung Kim and Sungkook Han',
+    b5_2:'KIM’S Nursery & Primary School', b5_3:'Bethel Secondary School', b5_4:'LOW Hospital — planned opening February',
+    b5_vision:'Our vision: to send out 100 African missionaries',
+    j_eye:'Jobs at AMC', j_t:'Work With Us', j_d:'We are recruiting for Bethel Secondary, KIM’S Nursery & Primary and LOW Hospital.',
+    j1_role:'Head Teacher', j1_d:'Overall leadership of the school: academics, staff, character and transparent daily operations.',
+    j2_role:'Deputy Head Teacher', j2_d:'Supports the Head Teacher in academics, student welfare and daily school operations.',
+    j3_role:'Teachers', j3_d:'Subject teachers for Bethel Secondary and KIM’S Nursery & Primary — Maths, sciences, languages and humanities.',
+    j4_role:'Support Staff', j4_d:'Dormitory, kitchen, security, office and campus support roles.', j_apply:'Apply →',
+    jd_t:'What to Prepare', jd_1:'NIRA National ID', jd_2:'LC1 recommendation letter', jd_3:'Police criminal record clearance certificate', jd_4:'Two referees',
+    jd_5:'Teacher qualification / MoES registration (teaching roles)',
+    j_note:'Online application portal opens directly in AMC School Manager.', j_stu:'Student Application →', j_port:'Open AMC Portal →',
+    ma_3:'Deputy Head Teacher →', ma_4:'Teachers →', ma_5:'Support Staff →',
+    u_apply_m:"Apply", u_cal_m:"Calendar", u_jobs_m:"Jobs", u_contact_m:"Contact", u_portal_m:"Portal", cal_eye:"2027 School Calendar", cal_t:"Term 1 Opens 1 February 2027", cal_d:"Verified public dates for the 2027 school year — apply online any time through the AMC Portal.", cal_1_b:"FEB 1", cal_1_t:"Term 1 Opens", cal_1_d:"Monday, 1 February 2027 · All schools", cal_2_b:"NOW", cal_2_t:"School Applications Open", cal_2_d:"Apply online via the AMC Portal or at the admissions desk", cal_3_b:"LATE JAN", cal_3_t:"New Family Orientation", cal_3_d:"Before Term 1 begins — late January 2027", cal_4_b:"ALL YEAR", cal_4_t:"Zero Holiday Coaching", cal_4_d:"MoES directive — holidays are for home review packs", cal_terms_h:"2027 MoES Term Dates", cal_t1:"Term 1 · Feb 1 – Apr 30", cal_t2:"Term 2 · May 24 – Aug 20", cal_t3:"Term 3 · Sep 13 – Dec 3", cal_note:"The full 2027 calendar (terms, public holidays, sports and visiting days) is inside the AMC Portal.", cal_btn:"Open Full School Calendar →", adm_eye:"Admissions 2027", adm_t:"Seven Simple Steps to Join AMC", adm_d:"One clear path from application to the first day of school — no cash, no middlemen.", adm_s1_t:"Apply Online", adm_s1_d:"Apply through the AMC Portal or at the admissions desk — you receive an application number.", adm_s2_t:"Baseline Check", adm_s2_d:"A friendly English &amp; Maths check places your child in the right class and track.", adm_s3_t:"4 Consents · DPPA Cap. 97", adm_s3_d:"Report card or birth certificate, parent ID, health &amp; emergency consent, and photo/ID consent.", adm_s4_t:"SchoolPay 10-Digit Code", adm_s4_d:"Receive your child’s 10-digit code and pay through SchoolPay. Fees are all-inclusive — the SMS receipt is your proof.", adm_s5_t:"Student ID Card", adm_s5_d:"ID photo taken → digital and printed student ID card issued.", adm_s6_t:"Dorm Check", adm_s6_d:"Boarding students: bed number, mattress and mosquito net checked with the matron/warden.", adm_s7_t:"Orientation", adm_s7_d:"New Family Orientation before term — attendance, dorm bed, feeding list and SchoolPay ID all matched.", adm_fee_h:"2027 Official Fee Schedule — Coming Soon via SchoolPay", adm_fee_d:"No unconfirmed figures are published. The all-inclusive 2027 fee schedule will appear here and inside the AMC Portal once confirmed.", zc_t:"Zero Cash · SchoolPay Only", zc_d:"Do not give cash at school — pay through SchoolPay only, and keep the SMS receipt.", sg_t:"Safeguarding &amp; Child Protection", sg_d:"Every AMC school is a safe place for children: zero corporal punishment, reference and police checks for every hire, and full DPPA Cap. 97 protection.", ft_map:"Nimule–Gulu Rd, Kilak · Google Maps ↗"
+  },
+  ko: {
+    u_live:'<i class="dot"></i> 2027년 2월 1일 1학기 개학 · 신입생·교사 모집 중',
+    u_apply:'신입생 입학 지원', u_cal:'2027 학사일정', u_jobs:'채용 · 구인', u_contact:'연락처', u_portal:'교직원 · 학부모 포털',
+    n_wel:'소개', n_why:'왜 AMC', n_sch:'학교 안내', n_hos:'LOW 병원', n_cam:'캠퍼스 생활', n_jobs:'채용', n_con:'공동체',
+    sl1_k:'우간다 북부 아무루 킬락 · 2005년 설립', sl1_t:'하나님의<br>제자가 되다', sl1_d:'복음 안의 교육과 LOW 병원, 교회, 깨끗한 우물로 아무루 지역을 섬깁니다.',
+    sl2_k:'Bethel 중등학교 · 2017년 설립', sl2_t:'지역을 세우는<br>리더가 되다', sl2_d:'S1~S6 전원 기숙 과정에서 탁월한 학업과 평생의 인성을 기릅니다.',
+    sl3_k:'KIM’S 유치원 · 초등학교 · 2006년 설립', sl3_t:'배움을 즐기는<br>탐험가가 되다', sl3_d:'K1~P7 통학·기숙 232명의 아이들이 따뜻한 믿음의 가정에서 자랍니다.',
+    sl4_k:'과학·미디어 실습 & LOW 병원 2027', sl4_t:'내일을 짓는<br>건축가가 되다', sl4_d:'실습 중심 교육과 2027년 2월 개원할 지역 병원이 함께 세워지고 있습니다.',
+    cta_apply:'지금 지원하기', cta_portal:'AMC 포털 열기', cta_more:'자세히 보기', cta_jobs:'채용 정보 보기', cta_hosp:'병원 소식',
+    m_eye:'우리의 사명', m_t:'따뜻한 공동체 안에서 수준 높은 기독교 교육을 전합니다',
+    m_d:'하나님께 영광을, 모든 사람에게 기쁨을. 유치원부터 중등 기숙학교, LOW 병원과 우물까지 — 북우간다를 변화시킬 현지 리더 100명을 양성합니다.',
+    c1:'재학생', c1d:'KIM’S 232명 · Bethel 약 150명', c2:'사역 연수', c2d:'2005년부터 아무루 섬김', c3:'LOW 병원 개원', c3d:'2027년 2월 개원 예정',
+    e1_k:'Bethel 중등학교 · 2017년 설립', e1_t:'성장을 위한 특별한 배움터', e1_d:'킬락의 푸른 캠퍼스 안에서 과학·ICT 실습실, 미디어 수업, 매일 묵상과 장학 지원이 어우러진 S1~S6 전원 기숙학교입니다.', e1_m1:'S1~S6 기숙', e1_m2:'과학·ICT 실습', e1_m3:'현금 수납 금지', e_btn1:'입학 안내 보기 →',
+    e2_k:'KIM’S 초등학교 · 2006년 설립', e2_t:'창의력과 탄탄한 기초를 키웁니다', e2_d:'K1부터 P7까지 232명의 아이들이 읽기·수리·음악·성경 말씀 속에서 기쁨으로 배우며 기초를 다집니다.', e2_m1:'K1~P7', e2_m2:'완납 10% 할인', e2_m3:'2월 1일 개학', e_btn2:'2027 입학 지원 →',
+    e3_k:'LOW 병원 · 2027년 2월 개원', e3_t:'가까운 곳에서 나누는 따뜻한 의료', e3_d:'건물 완공 후 진료비 정가 공개와 영수증 원칙으로 개원을 준비합니다. 2027년 1월 베데스다 의료팀이 방문합니다.', e3_m1:'진료비 정가제', e3_m2:'영수증 필수', e3_m3:'W49X+WJW · 킬락', e_btn3:'AMC 포털 열기 →',
+    f_name:'한성국 (Sungkook Han)', f_role:'Africa Mission Crusade 대표 · 설립자 (2005년부터)',
+    f_q:'“현지 사람들에게 복음을 전하는 일로 시작했습니다. 이제는 학교와 병원, 깨끗한 물과 교회를 통해 그들이 스스로 복음을 전하도록 세워 가고 있습니다.”',
+    ft_bio:'우간다 북부 아무루 킬락의 기독교 교육 · 의료 · 우물 · 교회 사역 공동체.',
+    ft_h1:'학교 · 병원', ft_h2:'입학 · 채용', ft_h3:'오시는 길 · 연락', ft_cash:'사무실 현금 수납 금지 · 은행/모바일머니 영수증 필수',
+    ma_t:'공식 지원 안내', ma_p:'모든 지원은 AMC 포털로 직접 접수됩니다. (현금·중개인 없음)', ma_1:'신입생 입학 지원 (2027 1학기) →', ma_2:'Head Teacher 지원 →',
+    mp_t:'AMC 교직원 · 학부모 포털', mp_p:'출결, 학비, 공지사항, 병원 기록은 안전한 AMC 앱에서 확인하세요.', mp_1:'AMC 포털 열기 →', mp_2:'학부모 · 학생 조회 →', m_close:'닫기',
+    w_eye:'WHY AMC', w_t:'가정이 AMC를 선택하는 8가지 이유',
+    w_d:'기독교 사립학교의 정신 위에 투명한 무현금 운영과 아이 중심 성장 기록을 더합니다.',
+    w1_t:'기독교 사립학교 (Private Christian Academy)', w1_d:'신앙·탁월·정직·절제·섬김·리더십 — 매일 묵상과 매주 채플, 성경 공부가 함께합니다. 모든 가정을 환영합니다.',
+    w2_t:'교내 전기 · 도서관 완비', w2_d:'깨끗한 물과 끊기지 않는 전기(발전기), 장서가 넉넉한 도서관이 저녁 학습과 Guided Prep을 받칩니다.',
+    w3_t:'LOW 병원 (2027년 2월 개원 목표)', w3_d:'교내 병원 건물은 완공되어 대부분의 장비가 들어와 있으며, 2027년 2월 개원을 목표로 합니다. 진료비 정가 공개·영수증 원칙.',
+    w4_t:'NCDC 연계 오리지널 AI 워크북', w4_d:'Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 현지 교사 검수를 거친 100% 오리지널 학습 자료.',
+    w5_t:'Zero Cash · 올인클루시브 SchoolPay', w5_d:'SchoolPay 단일 결제 — 교내 현장 판매·추가 현금 수납 없음.', w5_s:'2027 학비표 곧 공지',
+    w5_x:'기본 포함: 교내 외래 진료·상비약·기초 검사·말라리아 기본 처치. 수술·장기 입원·외부 병원 전원 등 고액 치료는 보호자 동의 후 별도 실비입니다.',
+    w6_t:'월 1회 학생·학부모 성장 리포트', w6_d:'출석률, 학습 성취, 인성·생활, 현재 SchoolPay 잔액을 비공개 월간 리포트로 전합니다.',
+    w7_t:'방학 코칭 없음 (MoES 준수)', w7_d:'Guided Prep과 AI 복습은 정규 학기 안에서만 진행하고, 방학에는 가정 복습북만 나눠 드립니다 — 교육부 지침 준수.',
+    w8_t:'MoES MES/ADM/078 투명 학비 정책', w8_d:'2026년 10월 13일 교육부 지침: 등록된 모든 수험생은 UNEB 시험에 응시합니다. 미납은 Head Teacher가 공식 통보하며, 완납 후 추가 벌금 없이 해제됩니다.',
+    b_eye:'2026 브로셔 요약', b_t:'브로셔 3종 핵심 정보 한눈에 보기',
+    b_d:'Bethel 중등학교, KIM’S 유치원·초등학교, LOW 병원 — 2026 브로셔의 핵심 내용을 한곳에 정리했습니다.',
+    b1_est:'2017년 설립', b1_k:'Bethel Secondary School', b1_sub:'기숙 · Senior 1 – Senior 6 (S1~S6)',
+    b1_cur:'우간다 국가 교육과정 — O-Level (UCE) · A-Level (UACE)',
+    b1_core:'<span>영어</span><span>수학(Maths)</span><span>화학</span><span>물리</span><span>역사</span><span>지리</span><span>CRE(기독교 종교교육)</span>',
+    b1_elec:'<span>농업</span><span>ICT</span><span>창업</span><span>미술</span><span>미디어</span>',
+    b1_life:'동아리: 토론, 성경연구회(Scripture Union), 야생동물, 음악·연극 · 운동: 축구, 육상, 배구 · 리더십: 전교회(Prefect Body), 학생회, 또래 멘토링',
+    b1_cam:'과학·ICT 실험실, 미디어실, 도서관, 기숙사, 깨끗한 물, 끊기지 않는 전기(발전기), 24시간 경비, 스쿨버스, 교회',
+    b1_adm:'PLE(초등졸업시험) 합격 후 지원 · 1월 등록(중1·고1은 2월 추가 등록) · PLE 또는 UCE 성적표 지참',
+    b1_motto:'“Be The LOVE — 하나님께 영광을, 모든 사람에게 기쁨을”',
+    b2_est:'2006년 설립', b2_k:'KIM’S Nursery & Primary School', b2_sub:'유치원 – Primary 7 · 통학 또는 기숙',
+    b2_nur_h:'유치원 (K1~K3)', b2_nur:'읽기, 쓰기, 숫자, 음악, 성경 이야기',
+    b2_pri_h:'초등 (P1~P7)',
+    b2_pri:'<span>영어</span><span>수학(Maths)</span><span>과학</span><span>사회</span><span>종교교육</span><span>지역어</span><span>기초 ICT</span>',
+    b2_sp_h:'특별 프로그램', b2_sp:'매일 묵상·성경 공부 · 생활 기술·위생 교육 · 음악·춤·연극 · 저녁 학습(기숙생)',
+    b2_life:'음악·연극, 미술, 성경연구회 · 축구, 육상 · 학급 반장(Class Prefect)',
+    b2_cam:'넓은 교실, 도서관, 기숙사, 깨끗한 물, 끊기지 않는 전기(발전기), 24시간 경비, 운동장, 스쿨버스, 교회 · LOW 병원 인근(2027 예정)',
+    b2_adm:'1학기 개학 전 등록 · 최근 학교 성적표 지참 · 성적 우수·학비 지원이 필요한 가정을 위한 장학 혜택',
+    b2_motto:'“KIM’s LOVE — 하나님께 영광을, 모든 사람에게 기쁨을”',
+    b3_est:'2027년 2월 개원', b3_k:'LOW Hospital', b3_sub:'개원 목표 · 2027년 2월',
+    b3_status:'건물 공사 완료, 주요 장비 대부분 입고. 약 8시간 거리의 한국인 운영 병원 베데스다 의료팀이 2027년 1월 말 방문합니다.',
+    b3_cost:'진료 전 게시된 정가표 확인 · 현금 수납 없음 — 병원 계좌 입금 후 영수증 발급',
+    b3_until:'개원 전까지는 가까운 보건소나 병원을 이용해 주세요.',
+    b3_why:'이 지역에는 말라리아와 장티푸스가 잦은데 의료 시설은 멀리 있습니다.',
+    b3_motto:'“하나님께 영광을, 모든 사람에게 기쁨을”',
+    bc_cur_h:'교육과정', bc_core_h:'핵심 과목', bc_elec_h:'선택 과목', bc_life_h:'학생 생활', bc_camp_h:'교내 시설', bc_status_h:'현황', bc_cost_h:'진료비', bc_until_h:'개원 전 안내', bc_why_h:'세운 이유', bc_adm_h:'입학 안내',
+    b4_1_t:"LOW 유치원·초등학교 (LOW-NP)", b4_1_d:"하나로 통합된 LOW 학교(LOW-NP)의 유치원·초등 과정 — 작은 아이들이 홀로 몇 킬로미터를 걸어 통학하던 길을 줄이기 위해 집 가까이에 세웠습니다.",
+    b4_2_t:"LOW 직업교육 프로그램", b4_2_d:"실용 기술 프로그램 — 현재 운영: 재봉·미디어. 추진 중: 목공·자동차 수리.",
+    b4_3_t:'교회와 우물', b4_3_d:'예배, 교회 건축, 우물 파기는 학교·병원 사역과 함께 이어집니다.',
+    b5_k:'걸어온 길', b5_1:'Dingidi Jesus Village — 고(故) Jongsung Kim 목사와 한성국 대표가 시작',
+    b5_2:'KIM’S 유치원·초등학교', b5_3:'Bethel 중등학교', b5_4:'LOW 병원 — 2월 개원 목표',
+    b5_vision:'비전: 아프리카 선교사 100명을 세웁니다',
+    j_eye:'AMC 채용', j_t:'함께 일할 분을 모십니다', j_d:'Bethel 중등학교, KIM’S 유치원·초등학교, LOW 병원에서 일할 교직원을 모집합니다.',
+    j1_role:'Head Teacher (교장)', j1_d:'학교 전반의 학업·교직원·인성·투명한 일상 운영을 총괄합니다.',
+    j2_role:'Deputy Head Teacher (부교장)', j2_d:'Head Teacher를 도와 학업, 학생 복지, 일상 운영을 맡습니다.',
+    j3_role:'Teachers (교사)', j3_d:'Bethel 중등·KIM’S 초등의 과목 교사 — 수학(Maths), 과학, 언어, 인문 교과.',
+    j4_role:'Support Staff (지원 스태프)', j4_d:'기숙사, 급식, 경비, 사무, 캠퍼스 지원 업무.', j_apply:'지원하기 →',
+    jd_t:'필수 제출 서류', jd_1:'NIRA 신분증 (우간다 국가 신분 ID)', jd_2:'LC1 추천서', jd_3:'경찰 범죄경력증명서', jd_4:'추천인 2명',
+    jd_5:'교사 자격증 / MoES 등록증 (교사 지원 시)',
+    j_note:'온라인 지원 포털이 AMC School Manager에서 바로 열립니다.', j_stu:'신입생 입학 지원 →', j_port:'AMC 포털 열기 →',
+    ma_3:'Deputy Head Teacher 지원 →', ma_4:'교사(Teachers) 지원 →', ma_5:'지원 스태프(Support Staff) 지원 →',
+    u_apply_m:"지원", u_cal_m:"일정", u_jobs_m:"채용", u_contact_m:"연락", u_portal_m:"포털", cal_eye:"2027 학사일정", cal_t:"2027년 2월 1일, 1학기 개학", cal_d:"확인된 2027학년도 공개 일정입니다. 지원은 AMC 포털에서 언제든 온라인으로 할 수 있습니다.", cal_1_b:"2월 1일", cal_1_t:"1학기 개학", cal_1_d:"2027년 2월 1일 월요일 · 전체 학교", cal_2_b:"지금", cal_2_t:"신입생 지원 접수 중", cal_2_d:"AMC 포털 또는 입학 데스크에서 온라인 지원", cal_3_b:"1월 말", cal_3_t:"신규 가정 오리엔테이션", cal_3_d:"1학기 개학 전 — 2027년 1월 말", cal_4_b:"연중", cal_4_t:"방학 코칭 없음", cal_4_d:"교육부 지침 — 방학에는 가정 복습북만", cal_terms_h:"2027 교육부 학사 일정", cal_t1:"1학기 · 2월 1일 – 4월 30일", cal_t2:"2학기 · 5월 24일 – 8월 20일", cal_t3:"3학기 · 9월 13일 – 12월 3일", cal_note:"2027년 전체 일정(학기·공휴일·체육대회·방문일)은 AMC 포털에서 볼 수 있습니다.", cal_btn:"전체 학사일정 열기 →", adm_eye:"2027 입학 안내", adm_t:"AMC 입학 7단계", adm_d:"지원부터 개학 첫날까지 한 길로 — 현금도, 중개인도 없습니다.", adm_s1_t:"온라인 지원", adm_s1_d:"AMC 포털 또는 입학 데스크에서 지원하고 접수번호를 받습니다.", adm_s2_t:"기초 수준 확인", adm_s2_d:"영어·수학 기초 확인으로 아이에게 맞는 반과 과정을 정합니다.", adm_s3_t:"필수 동의 4종 · DPPA Cap. 97", adm_s3_d:"성적표 또는 출생증명서, 보호자 신분증, 건강·응급의료 동의, 사진·ID 동의.", adm_s4_t:"SchoolPay 10자리 코드", adm_s4_d:"아이의 10자리 코드를 받아 SchoolPay로 납부합니다. 학비는 올인클루시브이며 SMS 영수증이 증빙입니다.", adm_s5_t:"학생증 발급", adm_s5_d:"증명사진 촬영 후 디지털·실물 학생증을 발급합니다.", adm_s6_t:"기숙사 점검", adm_s6_d:"기숙생: 사감과 함께 침대 번호·매트리스·모기장을 확인합니다.", adm_s7_t:"오리엔테이션", adm_s7_d:"개학 전 신규 가정 오리엔테이션 — 출석부·침대·배식 명부·SchoolPay ID를 한 번에 맞춥니다.", adm_fee_h:"2027 공식 학비표 — SchoolPay에서 곧 공개", adm_fee_d:"확정되지 않은 금액은 게시하지 않습니다. 확정된 2027 올인클루시브 학비표는 이곳과 AMC 포털에 곧 올라갑니다.", zc_t:"현금 수납 없음 · SchoolPay 전용", zc_d:"학교에서 현금을 내지 마세요 — SchoolPay로만 결제하고 SMS 영수증을 보관하세요.", sg_t:"아동 보호 · 세이프가딩", sg_d:"모든 AMC 학교는 아이에게 안전한 곳입니다. 체벌 없음, 모든 채용 시 추천인·경찰 기록 확인, DPPA Cap. 97 보호를 철저히 지킵니다.", ft_map:"니무레–굴루 도로, 킬락 · 구글 지도 ↗"
+  },
+  ach: {
+    u_live:'<i class="dot"></i> Term 1 Cako Feb 1, 2027 · Cone Kwan Tye',
+    u_apply:'Cone Kwan', u_cal:'Kaleda 2027', u_jobs:'Tic', u_contact:'Kube', u_portal:'Portal pa Tic / Lanyodo',
+    n_wel:'Kop', n_why:'Pingo AMC', n_sch:'Cukule', n_hos:'Ot Yat LOW', n_cam:'Kwo i Cukul', n_jobs:'Tic', n_con:'Gang Wa',
+    sl1_k:'Kilak, Amuru · Ocako 2005', sl1_t:'Bed<br>Lakwena', sl1_d:'Tic i Amuru ki kwan, Ot Yat LOW, kanica ki pii maleng.',
+    sl2_k:'Bethel Secondary · Ocako 2017', sl2_t:'Bed<br>Latela', sl2_d:'S1–S6 boarding me yubu lutino pi kwan ma ber ki kwo maleng.',
+    sl3_k:'KIM’S Primary · Ocako 2006', sl3_t:'Bed<br>Lanyen', sl3_d:'K1–P7 day & boarding (lutino 232) i ot maro ki niye.',
+    sl4_k:'Labs, Media & Ot Yat LOW 2027', sl4_t:'Bed<br>Lager', sl4_d:'Science, ICT, media ki kony me yoto kom bino Feb 2027.',
+    cta_apply:'Cone Kombedi', cta_portal:'Yab Portal', cta_more:'Nen Mapol', cta_jobs:'Tic', cta_hosp:'Kop me Ot Yat',
+    m_eye:'Tic Wa', m_t:'Miyo Kwan ma Ber i Gang pa Niye',
+    m_d:'Deyo bot Lubanga, yomcwiny bot dano — me dongo lutela 100 me loko Amuru ki Uganda.',
+    c1:'Lutino Kwan', c1d:'KIM’S 232 · Bethel ~150', c2:'Mwaka me Tic', c2d:'Cakke 2005 i Amuru', c3:'Ot Yat LOW', c3d:'Yabo Feb 2027',
+    e1_k:'Bethel Secondary · Ocako 2017', e1_t:'Kama Ber pi Dongo', e1_d:'S1–S6 boarding i Kilak ki science/ICT labs, media ki lega nino ducu.', e1_m1:'S1–S6 Boarding', e1_m2:'Science & ICT', e1_m3:'Pe ki Cente i Office', e_btn1:'Nen Cone Kwan →',
+    e2_k:'KIM’S Primary · Ocako 2006', e2_t:'Pwony ki Yomcwiny', e2_d:'Lutino 232 cakke K1 nio P7 gipwonyo kwan, namba, wer ki kop pa Baibul.', e2_m1:'K1–P7', e2_m2:'10% Discount', e2_m3:'Term 1 · Feb 1', e_btn2:'Cone pi 2027 →',
+    e3_k:'Ot Yat LOW · Feb 2027', e3_t:'Kony me Yoto Kom Cok', e3_d:'Ot otum; wel yat tye ka neno ki receipt. Daktari Bethesda bino Jan 2027.', e3_m1:'Wel Yat Maleng', e3_m2:'Receipt Keken', e3_m3:'W49X+WJW · Kilak', e_btn3:'Yab AMC Portal →',
+    f_name:'Sungkook Han', f_role:'Latela & Lacaki me AMC · Cakke 2005',
+    f_q:'“Wacako ki tito Lok pa Lubanga. Kombedi wapwonyo jo me gang me tito gi — ki cukul, ot yat, pii maleng ki kanica.”',
+    ft_bio:'Kwan, ot yat, pii maleng ki kanica i Kilak, Amuru.',
+    ft_h1:'Cukule', ft_h2:'Cone', ft_h3:'Kube', ft_cash:'Pe kijolo cente i office · Bank / Mobile Money ki receipt keken',
+    ma_t:'Cone Kwan ki Tic', ma_p:'Cone ducu cito i AMC Portal.', ma_1:'Cone Latin Kwan (2027) →', ma_2:'Cone Head Teacher →',
+    mp_t:'AMC Portal', mp_p:'Yab AMC App pi attendance, fees ki notices.', mp_1:'Yab AMC Portal →', mp_2:'Nen pa Lanyodo →', m_close:'Lor',
+    w_eye:'Pingo AMC', w_t:'Pingo ma Lanyodo Yero AMC (8)',
+    w_d:'Cukul pa Lubanga ma ber — tic ma ler, pe cente i office, ki report pa lutino dwe ducu.',
+    w1_t:'Cukul pa Lubanga (Private Christian Academy)', w1_d:'Faith, Excellence, Integrity, Discipline, Service, Leadership — ki lega nino ducu, chapel cawa ki Baibul. Gang ducu wabikwole.',
+    w2_t:'Lanyut & Library i Campus', w2_d:'Pii maleng, lanyut ma pe tok (ki generator) ki library ma pong — pi kwan me odiko.',
+    w3_t:'Ot Yat LOW (Feb 2027 Target)', w3_d:'Ot otum, jami yat pol ngene tye; kitye ka gi gero yabo Feb 2027 — wel yat maleng ki receipt keken.',
+    w4_t:'AI Workbooks ma NCDC-Aligned', w4_d:'Original NCDC-aligned AI-assisted workbooks (rolling out 2027) — 100% pa wa, ayeru kede.',
+    w5_t:'Zero Cash · All-Inclusive SchoolPay', w5_d:'SchoolPay acel — pe cente i office, pe kijolo jami yonge.', w5_s:'2027 fee schedule coming soon',
+    w5_x:'Kwede yat ma yot i campus, yat mogo, neno yot ki malaria; surgery, bedo i ot yat malac, nyako i ot yat mukene — ki yee pa lanyodo.',
+    w6_t:'Report pa Lanyodo ki Lanyodo dwe ducu', w6_d:'Report dwe ducu: attendance, dong kwan, kwo maleng ki balance SchoolPay.',
+    w7_t:'No Holiday Coaching (MoES Compliant)', w7_d:'Guided Prep & AI Revision ci i term-time keken; odiko — review book i gang — macalo MoES.',
+    w8_t:'MoES MES/ADM/078 Transparent Fee Policy', w8_d:'Kik pa MoES (13 Oct 2026): lutino ducu ma kicoyo cigi UNEB; Head Teacher tito wel ma pe kul; nongo result ka kiculo ducu, pe ki ka mul.',
+    b_eye:'Brochure 2026', b_t:'Ngec Apoka i Brochure (3)',
+    b_d:'Ngec me Bethel Secondary, KIM’S Nursery & Primary ki Ot Yat LOW — ki brochure pa 2026.',
+    b1_est:'Ocako 2017', b1_k:'Bethel Secondary School', b1_sub:'Boarding · Senior 1 – Senior 6 (S1–S6)',
+    b1_cur:'Uganda National Curriculum — O-Level (UCE) & A-Level (UACE)',
+    b1_core:'<span>English</span><span>Maths</span><span>Chemistry</span><span>Physics</span><span>History</span><span>Geography</span><span>CRE</span>',
+    b1_elec:'<span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span>',
+    b1_life:'Clubs: Debate, Scripture Union, Wildlife, Music & Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship',
+    b1_cam:'Science & ICT labs, media class, library, ot nindo, pii maleng, lanyut (generator), security 24/7, school bus, kanica',
+    b1_adm:'Ka PLE otum · cwano i January (S1 & S5 February) · bring PLE or UCE results',
+    b1_motto:'“Be The LOVE — Give Glory To God, Make All People Happy”',
+    b2_est:'Ocako 2006', b2_k:'KIM’S Nursery & Primary School', b2_sub:'Nursery – Primary 7 · Day or Boarding',
+    b2_nur_h:'Nursery (K1–K3)', b2_nur:'Kwano, coyo, namba, wer ki nyig lok pa Baibul',
+    b2_pri_h:'Primary (P1–P7)',
+    b2_pri:'<span>English</span><span>Maths</span><span>Science</span><span>Social Studies</span><span>Religious Education</span><span>Local Language</span><span>ICT</span>',
+    b2_sp_h:'Programmes mapat', b2_sp:'Lega nino ducu & Baibul · Life skills & hygiene · Wer, mamiti & drama · Evening studies (boarding only)',
+    b2_life:'Music & Drama, Art, Scripture Union · Football, Athletics · Class Prefect',
+    b2_cam:'Classroom mapol, library, ot nindo, pii maleng, lanyut (generator), security 24/7, football field, school bus, kanica · LOW Hospital cok (pl. 2027)',
+    b2_adm:'Cone pi Term 1 · bring last school report · scholarships pi lutino ma ber ki jo ma ite culo',
+    b2_motto:'“KIM’s LOVE — Give Glory To God, Make All People Happy”',
+    b3_est:'Yabo Feb 2027', b3_k:'Ot Yat LOW', b3_sub:'Planned Opening · February 2027',
+    b3_status:'Ot otum, jami yat pol ngene tye. Daktari Bethesda, ot yat Korea ma tye ~8 hour mabor, bino Jan 2027.',
+    b3_cost:'Wel yat maleng ngo cik · Pe cente — culo i account pa ot yat ka nongo receipt.',
+    b3_until:'Ka ot yat pe oyabe, cit bot health centre ma cok.',
+    b3_why:'Malaria ki typhoid pol i kabedo ni, ki yat tye mabor.',
+    b3_motto:'“Give Glory To God, Make All People Happy”',
+    bc_cur_h:'Kwan', bc_core_h:'Kwan me Cukul', bc_elec_h:'Kwan ma yero', bc_life_h:'Kwo i Cukul', bc_camp_h:'Campus', bc_status_h:'Kitye Ka Tic', bc_cost_h:'Culo', bc_until_h:'Cuk Oyi', bc_why_h:'Pingo', bc_adm_h:'Cone Kwan',
+    b4_1_t:"LOW Nursery &amp; Primary School (LOW-NP)", b4_1_d:"Nursery ki primary i cukul acel pa LOW (LOW-NP) — kigero cok ki gang pi lutino matino ma bene woto kilometre pol atera.",
+    b4_2_t:"LOW Vocational Programme", b4_2_d:"Programme me cik — kombedi: sewing ki media. Kitye ka yubu: carpentry ki car repair.",
+    b4_3_t:'Kanica & Pii', b4_3_d:'Lego, gero kanica ki kero pii — tic kacel ki cukule ki ot yat.',
+    b5_k:'Wot wa', b5_1:'Dingidi Jesus Village — ocakke ki late Pastor Jongsung Kim ki Sungkook Han',
+    b5_2:'KIM’S Nursery & Primary School', b5_3:'Bethel Secondary School', b5_4:'LOW Hospital — yabo Feb (plan)',
+    b5_vision:'Vision wa: coco missionari 100 me Africa',
+    j_eye:'Tic i AMC', j_t:'Tic Kacel Kodi Wa', j_d:'Wapeyo jo pi Bethel Secondary, KIM’S Nursery & Primary ki Ot Yat LOW.',
+    j1_role:'Head Teacher', j1_d:'Laloc pa cukul: kwan, tic, kwo ber ki tic ma ler nino ducu.',
+    j2_role:'Deputy Head Teacher', j2_d:'Konyo Head Teacher i kwan, kwo pa lutino ki tic nino ducu.',
+    j3_role:'Teachers', j3_d:'Lapwony pa Bethel Secondary ki KIM’S — Maths, science, lok ki humanities.',
+    j4_role:'Support Staff', j4_d:'Tic ot nindo, kec, security, office ki campus.', j_apply:'Cone →',
+    jd_t:'Dokument ma Myero Iter', jd_1:'NIRA National ID', jd_2:'Barua LC1 (recommendation)', jd_3:'Police criminal record clearance certificate', jd_4:'Referee 2',
+    jd_5:'Teacher qualification / MoES registration (pi lapwony)',
+    j_note:'Online application portal opens directly in AMC School Manager.', j_stu:'Cone Latin Kwan →', j_port:'Yab AMC Portal →',
+    ma_3:'Deputy Head Teacher →', ma_4:'Teachers →', ma_5:'Support Staff →',
+    u_apply_m:"Cone", u_cal_m:"Kaleda", u_jobs_m:"Tic", u_contact_m:"Kube", u_portal_m:"Portal", cal_eye:"Kaleda pa 2027", cal_t:"Term 1 Cako Feb 1, 2027", cal_d:"Nija pa 2027 ma kitye ka neno — con i AMC Portal i cawa ducu.", cal_1_b:"Feb 1", cal_1_t:"Term 1 Cako", cal_1_d:"Monday, Feb 1, 2027 · Cukule ducu", cal_2_b:"Kombedi", cal_2_t:"Cone Kwan Oyabe", cal_2_d:"Cone i AMC Portal onyo i admissions desk", cal_3_b:"Jan Mukene", cal_3_t:"Orientation pa Lanyodo Manyen", cal_3_d:"Cuk oyoo Term 1 yabo — late Jan 2027", cal_4_b:"Mwaka Ducu", cal_4_t:"Pe Coaching i Odiko", cal_4_d:"Kik pa MoES — odiko tye pi review book i gang", cal_terms_h:"Nija Term pa 2027 (MoES)", cal_t1:"Term 1 · Feb 1 – Apr 30", cal_t2:"Term 2 · May 24 – Aug 20", cal_t3:"Term 3 · Sep 13 – Dec 3", cal_note:"Kaleda ducu pa 2027 (term, holiday, sports ki visiting day) tye i AMC Portal.", cal_btn:"Yab Kaleda Ducu →", adm_eye:"Cone Kwan 2027", adm_t:"Kwan 7 me Coko i AMC", adm_d:"Yo acel cakke i application nio nino me kwongo i cukul — pe cente, pe middleman.", adm_s1_t:"Cone Online", adm_s1_d:"Cone i AMC Portal onyo admissions desk — nong application number.", adm_s2_t:"Nen Kwan Macalo", adm_s2_d:"Nen English ki Maths yomo — keto latin i class ma ber.", adm_s3_t:"Yee 4 · DPPA Cap. 97", adm_s3_d:"Report card onyo birth certificate, parent ID, health &amp; emergency consent, ki photo/ID consent.", adm_s4_t:"SchoolPay Code 10", adm_s4_d:"Nong code 10 pa latin ki culo ki SchoolPay. Fee ducu yonge — SMS receipt aye proof.", adm_s5_t:"ID Card pa Lanyodo", adm_s5_d:"Photo ID → digital ki printed ID card.", adm_s6_t:"Nen Ot Nindo", adm_s6_d:"Lutino ma nindo: bed number, mattress ki mosquito net — kacel ki matron/warden.", adm_s7_t:"Orientation", adm_s7_d:"Orientation pa lanyodo manyen i nino Term 1 — attendance, bed, feeding list ki SchoolPay ID kacel.", adm_fee_h:"Fee Schedule 2027 — Bino Cok ki SchoolPay", adm_fee_d:"Pe kitye ka tito wel ma pe kiye. Fee schedule 2027 ma yonge bicako i kama ni ki i AMC Portal ka kitye ka ye.", zc_t:"Zero Cash · SchoolPay Keken", zc_d:"Pe kiye cente i cing i gang kwan — culo tye ki SchoolPay keken.", sg_t:"Kip pa Lutino (Safeguarding)", sg_d:"Cukul ducu pa AMC tye kabedo maleng pi lutino: pe kijalo, kiyero referee ki police pi tic ducu, ki kip DPPA Cap. 97.", ft_map:"Nimule–Gulu Rd, Kilak · Google Maps ↗"
+  }
+};
+function setLang(code){
+  LANG = I18N[code] ? code : 'en';
+  document.documentElement.lang = LANG;
+  try { localStorage.setItem('amc.lang', LANG); } catch(e){}
+  document.querySelectorAll('.lang-seg button, .mob-ctrls button').forEach(b=>b.classList.toggle('active', b.textContent.trim().toLowerCase()===LANG));
+  const d = I18N[LANG];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(Object.prototype.hasOwnProperty.call(d,k)) el.innerHTML=d[k]; });
+}
+try { const savedLang = localStorage.getItem('amc.lang'); if (savedLang && savedLang !== 'en' && I18N[savedLang]) setLang(savedLang); } catch(e){}
+function openModal(kind){
+  const d = I18N[LANG];
+  const m = document.getElementById('modal');
+  if (kind==='apply'){
+    document.getElementById('mt').textContent = d.ma_t;
+    document.getElementById('mp').textContent = d.ma_p;
+    document.getElementById('mbtns').innerHTML = `<a class="mbtn" target="_blank" rel="noopener" href="${APP_URL}?apply=student">${d.ma_1}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=headteacher">${d.ma_2}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=deputyheadteacher">${d.ma_3}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=teacher">${d.ma_4}</a><a class="mbtn alt" target="_blank" rel="noopener" href="${APP_URL}?apply=staff">${d.ma_5}</a>`;
+  } else {
+    document.getElementById('mt').textContent = d.mp_t;
+    document.getElementById('mp').textContent = d.mp_p;
+    document.getElementById('mbtns').innerHTML = `<a class="mbtn" target="_blank" href="${APP_URL}">${d.mp_1}</a><a class="mbtn alt" target="_blank" href="${APP_URL}?portal=parent">${d.mp_2}</a>`;
+  }
+  m.classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
