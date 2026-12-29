@@ -29,19 +29,31 @@ if (heroEl) {
   resetTimer();
 }
 
-// Sticky header + Back to top
+// Sticky header + reading progress bar + Back to top
+const readBar = document.getElementById('readbar');
+function updateReadBar(){
+  if (!readBar) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  readBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+}
 window.addEventListener('scroll', ()=>{
   const sc = window.scrollY;
   const hdrEl = document.getElementById('hdr'), topEl = document.getElementById('totop');
   if (hdrEl) hdrEl.classList.toggle('scrolled', sc > 48);
   if (topEl) topEl.classList.toggle('show', sc > 520);
+  updateReadBar();
 }, {passive:true});
+window.addEventListener('resize', updateReadBar, {passive:true});
+window.addEventListener('load', updateReadBar);
+updateReadBar();
 
 // Reveal + count-up
 const obs = new IntersectionObserver(es=>{
   es.forEach(e=>{
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
+    obs.unobserve(e.target);
     e.target.querySelectorAll('.cnt').forEach(el=>{
       if (el.dataset.done) return; el.dataset.done='1';
       const to = parseInt(el.dataset.to,10), st = el.dataset.plain?2005:0, t0 = performance.now();
