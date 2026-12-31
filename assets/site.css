@@ -576,3 +576,71 @@ html[lang="ach"] .notice-band .en-row .bb-lbl{visibility:hidden}
   .pcard,.brochure{padding:22px 18px}
   .visit{padding-bottom:56px}
 }
+
+/* ── V4.6: Bethel 2027 fee schedule · check-in conditions · health (Menta tokens only) ── */
+.adm-fee-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fees{background:var(--white);border:1px solid var(--warm-line);border-radius:var(--radius);padding:30px 30px 26px;box-shadow:0 12px 30px rgba(15,26,38,.05);min-width:0}
+.fees-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fees-head h2{font-size:24px;font-weight:800;line-height:1.22;letter-spacing:-.015em;color:var(--ink);margin-top:8px}
+.fees-chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.fees-lead{font-size:14px;color:var(--ink-soft);margin-top:10px;line-height:1.65}
+.fee-cond{margin-top:18px;background:var(--mist);border:1px solid var(--line);border-left:4px solid #9B2C2C;border-radius:14px;padding:18px 20px}
+.fee-cond-h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9B2C2C}
+.fee-cond-list{list-style:none;display:grid;gap:10px;margin-top:12px;counter-reset:fc}
+.fee-cond-list li{position:relative;padding-left:30px;counter-increment:fc}
+.fee-cond-list li::before{content:counter(fc);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--deep-2);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fee-cond-list b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.fee-cond-list span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.55}
+.fee-cond-n{font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.6}
+.fee-cond-n strong{color:var(--ink);font-weight:800}
+.fee-cond-last{padding-top:8px;border-top:1px dashed var(--line);font-weight:600;color:var(--ink)}
+.fee-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.fee-lvl{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:var(--white);min-width:0}
+.fee-lvl-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fee-lvl-h h3{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fee-tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--soft);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.fee-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-soft)}
+.fee-row b{font-size:15px;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap}
+.fee-row b small{display:block;font-size:11px;font-weight:700;color:var(--brand);margin-top:2px}
+.fee-row-deal span{font-weight:700;color:var(--ink)}
+.fee-save{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--brand);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.fee-inst{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.fee-inst-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--ink)}
+.fee-inst-h i{font-style:normal;font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.04em;white-space:nowrap}
+.fee-igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.fee-igrid div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;min-width:0}
+.fee-igrid span{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);line-height:1.3}
+.fee-igrid b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:-.01em}
+.fee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.fee-block{border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;background:var(--white);min-width:0}
+.fee-block-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.fee-block-h h3{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fee-block-h span{font-size:11px;font-weight:700;color:var(--brand)}
+.fee-inc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-soft)}
+.fee-inc-row:last-child{border-bottom:0}
+.fee-inc-row b{font-size:11.5px;font-weight:800;color:var(--brand);text-align:right}
+.fee-inc-row b.fee-zero{color:var(--ink)}
+.fee-new-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-soft)}
+.fee-new-row b{font-size:14.5px;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap}
+.fee-new-row b small{display:block;font-size:10.5px;font-weight:700;color:var(--brand);margin-top:1px}
+.fee-note{font-size:11.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55}
+.fee-pay{margin-top:16px;background:var(--deep-2);color:#E8F0F8;border-radius:14px;padding:16px 20px 14px}
+.fee-pay-h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.fee-pay p{font-size:12.5px;color:#D8E4F0;margin-top:6px;line-height:1.6}
+.fee-pay b{color:#fff;font-weight:800}
+.fee-health{font-size:12px;color:var(--ink-soft);margin-top:14px;line-height:1.6;padding-top:12px;border-top:1px solid var(--line)}
+.fee-foot{font-size:11.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55}
+@media(max-width:1080px){
+  .fee-levels,.fee-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .fees{padding:22px 18px 20px}
+  .fee-cond{padding:14px 14px 12px}
+  .fee-lvl,.fee-block{padding:14px 12px 12px}
+  .fee-row b{font-size:14px}
+  .fee-igrid span{font-size:9px}
+  .fee-igrid b{font-size:12px}
+  .fee-pay{padding:14px 14px 12px}
+  .adm-fee-act{width:100%}
+  .adm-fee-act .btn-h{flex:1 1 auto;justify-content:center}
+}
