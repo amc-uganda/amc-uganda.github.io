@@ -100,7 +100,7 @@
     <div class="page-actions">
       <button class="btn-h solid" onclick="openModal('apply')" data-i18n="sp_apply">Apply for 2027 →</button>
       <a class="btn-h ghost" href="index.html#admissions" data-i18n="sp_admissions">Admissions Overview →</a>
-      <button class="btn-h ghost" onclick="openModal('portal')" data-i18n="sp_portal">Open AMC Portal →</button>
+      <a class="btn-h ghost" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec" data-i18n="sp_portal">Open AMC Portal →</a>
     </div>
   </div>
 </section>
@@ -114,7 +114,7 @@
         <div class="steps">
           <div class="step"><b data-i18n="s1_why_1_t">Learn by doing</b><span data-i18n="s1_why_1_d">Science and ICT laboratories, and a media class with cameras and computers.</span></div>
           <div class="step"><b data-i18n="s1_why_2_t">Live and study on campus</b><span data-i18n="s1_why_2_d">Dormitories, clean water, backup light and security day and night.</span></div>
-          <div class="step"><b data-i18n="s1_why_3_t">Get extra help</b><span data-i18n="s1_why_3_d">Extra lessons, exam preparation, career guidance and counselling.</span></div>
+          <div class="step"><b data-i18n="s1_why_3_t">Guided study &amp; support</b><span data-i18n="s1_why_3_d">Guided prep, exam preparation, career guidance and counselling.</span></div>
         </div>
         <h3 data-i18n="s1_vis">Our vision</h3>
         <p data-i18n="s1_vis_d">To raise Christian leaders with strong character, deep faith and good results.</p>
@@ -135,7 +135,7 @@
         <div class="chips" data-i18n="b1_elec"><span>Agriculture</span><span>ICT</span><span>Entrepreneurship</span><span>Fine Art</span><span>Media</span></div>
         <h3 data-i18n="bc_spec_h">Special Programmes</h3>
         <ul class="ticks">
-          <li data-i18n="s1_sp1">Extra lessons for students who need more help</li>
+          <li data-i18n="s1_sp1">Guided evening prep during term time</li>
           <li data-i18n="s1_sp2">Career guidance and exam preparation workshops</li>
           <li data-i18n="s1_sp3">Counselling from trained teachers</li>
         </ul>
@@ -145,18 +145,18 @@
         <h2 data-i18n="bc_life_h">Student Life</h2>
         <p data-i18n="b1_life">Clubs: Debate, Scripture Union, Wildlife, Music &amp; Drama · Sports: Football, Athletics, Volleyball · Leadership: Prefect Body, Student Council, Peer Mentorship</p>
         <h3 data-i18n="bc_camp_h">Campus</h3>
-        <p data-i18n="b1_cam">Science &amp; ICT labs, media class, library, dormitories, clean water, continuous light (generator), 24/7 security, school bus, church</p>
+        <p data-i18n="b1_cam">Science &amp; ICT labs, media class, library, dormitories, clean water, continuous light (generator), 24/7 security, bus available on request (paid; not a regular or free service), church</p>
         <h3 data-i18n="bc_adm_h">Admission</h3>
         <p data-i18n="b1_adm">After PLE · register in January (S1 &amp; S5 also February) · bring PLE or UCE results</p>
         <div class="pbtns">
           <button class="pbtn dark" onclick="openModal('apply')" data-i18n="sp_apply">Apply for 2027 →</button>
-          <button class="pbtn light" onclick="openModal('portal')" data-i18n="sp_portal">Open AMC Portal →</button>
+          <a class="pbtn light" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbydAgVvrnFbss5jZhdrUHGtCCCBDj5ziU6oc6-Kl7CVr6LwwUxP9JT1acOIRUyrFpJYSw/exec" data-i18n="sp_portal">Open AMC Portal →</a>
         </div>
       </div>
     </div>
 
 
-    <!-- ── V4.6: 2027 BETHEL FEE SCHEDULE — aligned to AMC app v3.48 ── -->
+    <!-- ── V4.7: 2027 BETHEL FEE SCHEDULE — aligned to AMC app v3.61 ── -->
     <!-- ACHOLI (ACH) DRAFT — new 2027 fee / check-in / health copy pending native-speaker review (2026-12-31) -->
     <section class="fees rev" id="fees" aria-labelledby="fees-title">
       <div class="fees-head">
@@ -168,7 +168,8 @@
       </div>
       <p class="fees-lead" data-i18n="fee_lead">One all-inclusive term fee — separate PTA fee UGX 0. Pay only through the Official Bank or SchoolPay.</p>
 
-      <div class="fee-cond" id="fees2027Cond">
+      <!-- V4.7: Mandatory 2027 Check-In & Re-Enrollment Conditions hidden — wording pending Kk(@kk76) confirmation (seq=913). Remove the `hidden` attribute to restore. -->
+      <div class="fee-cond" id="fees2027Cond" hidden>
         <div class="fee-cond-h" data-i18n="fee_cond_h">Mandatory 2027 Check-In &amp; Re-Enrollment Conditions</div>
         <ol class="fee-cond-list">
           <li><b data-i18n="fee_cond1_t">No previous arrears cleared, no 2027 check-in</b><span data-i18n="fee_cond1_d">All outstanding balances from 2026 and earlier terms must be cleared in full before registration or dormitory check-in.</span></li>
@@ -218,8 +219,7 @@
           <div class="fee-inc-row"><span data-i18n="fee_inc_2">Boarding</span><b data-i18n="fee_yes">Included</b></div>
           <div class="fee-inc-row"><span data-i18n="fee_inc_3">Meals (3 per day)</span><b data-i18n="fee_yes">Included</b></div>
           <div class="fee-inc-row"><span data-i18n="fee_inc_4">PTA (separate fee)</span><b class="fee-zero">UGX 0</b></div>
-          <div class="fee-inc-row"><span data-i18n="fee_inc_5">Extra Lessons &amp; After-School</span><b data-i18n="fee_yes">Included</b></div>
-          <div class="fee-inc-row"><span data-i18n="fee_inc_6">Student Health (MoES BRMS 2026) &amp; SESMAT</span><b data-i18n="fee_yes">Included</b></div>
+          <div class="fee-inc-row"><span data-i18n="fee_inc_6">Basic Sick Bay (MoES BRMS 2026 legal minimum)</span><b data-i18n="fee_yes">Included</b></div>
         </div>
         <div class="fee-block">
           <div class="fee-block-h"><h3 data-i18n="fee_new_h">New Students Only</h3><span data-i18n="fee_new_sub">One-Time at Admission</span></div>
@@ -233,7 +233,7 @@
       <div class="fee-pay">
         <div class="fee-pay-h" data-i18n="fee_pay_h">Payment Rules</div>
         <p data-i18n="fee_pay_1"><b>NO CASH AT SCHOOL</b> — pay only to the official school bank account or through SchoolPay (Official Bank or SchoolPay ONLY).</p>
-        <p data-i18n="fee_pay_2">Interest-free instalments: 0% extra interest or fees when paid by each due date. After D+3 the benefit ends and the full fee applies again.</p>
+        <p data-i18n="fee_pay_2">Interest-free instalments: 0% extra interest or fees when paid by each due date.</p>
         <p data-i18n="fee_pay_3">UNEB exam sitting is never blocked for unpaid fees.</p>
       </div>
 
@@ -349,7 +349,7 @@
   </div>
   <div class="fbot">
     <span>© 2026–2027 Africa Mission Crusade · Northern Uganda</span>
-    <span data-i18n="ft_cash">No cash received at any office · Official Bank or SchoolPay ONLY with receipt</span>
+    <span data-i18n="ft_cash">At AMC schools: no cash · Official Bank or SchoolPay ONLY with receipt · LOW Hospital accepts cash, bank or mobile money with receipt</span>
   </div>
   <div class="fmark" aria-hidden="true"><span>AMC UGANDA</span></div>
 </footer>
